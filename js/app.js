@@ -1,0 +1,525 @@
+﻿"use strict";
+
+const menuGroups = [
+    {
+        title: "Area aziendale",
+        items: [
+            ["dashboard", "Cruscotto"],
+            ["anthony", "Piramide di Anthony"],
+            ["flows", "Flussi informativi"]
+        ]
+    },
+    {
+        title: "Moduli ERP",
+        items: [
+            ["sales", "Vendite"],
+            ["purchases", "Acquisti"],
+            ["warehouse", "Magazzino"],
+            ["production", "Produzione"],
+            ["distribution", "Distribuzione"],
+            ["accounting", "Contabilita"],
+            ["controlling", "Controllo di gestione"],
+            ["hr", "Personale"],
+            ["projects", "Progetti"],
+            ["assets", "Asset aziendali"]
+        ]
+    },
+    {
+        title: "Azienda estesa",
+        items: [
+            ["crm", "CRM"],
+            ["scm", "SCM"],
+            ["sfa", "SFA"],
+            ["eai", "EAI"]
+        ]
+    },
+    {
+        title: "Business Intelligence",
+        items: [
+            ["dw", "Data Warehouse"],
+            ["olap", "OLAP"],
+            ["dss", "DSS"]
+        ]
+    },
+    {
+        title: "Laboratorio",
+        items: [
+            ["scenarios", "Scenari didattici"],
+            ["database", "Database condiviso"],
+            ["events", "Registro eventi"]
+        ]
+    }
+];
+
+const descriptions = {
+    sales: "Gestione clienti, preventivi e ordini di vendita.",
+    purchases: "Gestione fornitori e ordini di acquisto.",
+    warehouse: "Gestione giacenze, entrate, uscite e prenotazioni.",
+    production: "Pianificazione e controllo delle lavorazioni.",
+    distribution: "Organizzazione delle spedizioni e consegne.",
+    accounting: "Gestione fatture, crediti, debiti e incassi.",
+    controlling: "Monitoraggio dei costi, budget e scostamenti.",
+    hr: "Gestione dipendenti, turni e risorse umane.",
+    projects: "Pianificazione e monitoraggio dei progetti.",
+    assets: "Gestione beni aziendali e manutenzione.",
+    crm: "Customer Relationship Management: relazioni con i clienti.",
+    scm: "Supply Chain Management: catena di approvvigionamento.",
+    sfa: "Sales Force Automation: automazione della rete commerciale.",
+    eai: "Enterprise Application Integration: integrazione delle applicazioni.",
+    dw: "Archivio integrato e storico dei dati aziendali.",
+    olap: "Analisi multidimensionale delle informazioni.",
+    dss: "Sistema di supporto alle decisioni.",
+    database: "Base dati condivisa tra i moduli aziendali.",
+    events: "Registro delle operazioni e dei flussi informativi.",
+    scenarios: "Simulazione interattiva delle procedure aziendali."
+};
+
+const roles = {
+    operational: {
+        label: "Operativo",
+        user: "Operatore aziendale",
+        description: "Registrazione ed esecuzione delle attivita quotidiane."
+    },
+    tactical: {
+        label: "Tattico",
+        user: "Responsabile di funzione",
+        description: "Pianificazione delle risorse e controllo dei risultati."
+    },
+    strategic: {
+        label: "Strategico",
+        user: "Direttore generale",
+        description: "Definizione degli obiettivi e delle strategie aziendali."
+    }
+};
+
+let currentPage = "dashboard";
+let currentRole = "operational";
+
+function renderMenu() {
+    document.getElementById("sidebar").innerHTML =
+        menuGroups.map(group => `
+            <div class="menu-title">${group.title}</div>
+            ${group.items.map(([id, label]) => `
+                <button
+                    class="menu-item ${currentPage === id ? "active" : ""}"
+                    onclick="navigate('${id}')">
+                    ${label}
+                </button>
+            `).join("")}
+        `).join("");
+}
+
+function navigate(page) {
+    currentPage = page;
+    renderMenu();
+    renderPage();
+}
+
+function changeRole(role) {
+    currentRole = role;
+    document.getElementById("role").value = role;
+    renderPage();
+}
+
+function makeCards(cards) {
+    return `
+        <div class="cards">
+            ${cards.map(card => `
+                <div class="card">
+                    <div class="card-label">${card[0]}</div>
+                    <div class="card-value">${card[1]}</div>
+                    <small>${card[2]}</small>
+                </div>
+            `).join("")}
+        </div>
+    `;
+}
+
+function renderDashboard() {
+
+    const dashboardCards = {
+        operational: [
+            ["Giacenza fisica", "70", "Pezzi presenti"],
+            ["Pezzi riservati", "20", "Ordini precedenti"],
+            ["Disponibilita", "50", "70 - 20"],
+            ["Nuovo ordine", "65", "Scenario didattico"]
+        ],
+        tactical: [
+            ["Ordini da evadere", "12", "Pianificazione"],
+            ["Carenza prodotti", "15", "Approvvigionamento"],
+            ["Puntualita", "94%", "Obiettivo 95%"],
+            ["Budget utilizzato", "72%", "Controllo risorse"]
+        ],
+        strategic: [
+            ["Fatturato", "245.800 EUR", "Indicatore economico"],
+            ["Margine", "48.600 EUR", "Redditivita"],
+            ["Crescita", "+12,4%", "Confronto periodi"],
+            ["Liquidita", "78.500 EUR", "Risorse finanziarie"]
+        ]
+    };
+
+    return `
+        <h2>Cruscotto ${roles[currentRole].label}</h2>
+
+        <p class="subtitle">
+            ${roles[currentRole].user} -
+            ${roles[currentRole].description}
+        </p>
+
+        ${makeCards(dashboardCards[currentRole])}
+
+        <div class="panel">
+            <h3>Processo aziendale integrato</h3>
+
+            <div class="flow">
+                <div class="flow-node">Vendite</div>
+                <span class="flow-arrow">&rarr;</span>
+                <div class="flow-node">Magazzino</div>
+                <span class="flow-arrow">&rarr;</span>
+                <div class="flow-node">Distribuzione</div>
+                <span class="flow-arrow">&rarr;</span>
+                <div class="flow-node">Contabilita</div>
+            </div>
+
+            <p>
+                Tutti i moduli utilizzano la stessa base dati aziendale.
+            </p>
+        </div>
+
+        <div class="notice">
+            Versione iniziale: gli indicatori sono dati illustrativi.
+            Le transazioni e il calcolo dinamico saranno collegati
+            nella fase successiva.
+        </div>
+    `;
+}
+
+function renderAnthony() {
+    return `
+        <h2>Piramide di Anthony</h2>
+
+        <p class="subtitle">
+            Seleziona un livello per cambiare il ruolo aziendale.
+        </p>
+
+        <div class="panel">
+            <div class="pyramid">
+                ${["strategic", "tactical", "operational"]
+                    .map(role => `
+                        <button
+                            class="pyramid-level ${role}
+                            ${currentRole === role ? "selected" : ""}"
+                            onclick="changeRole('${role}')">
+                            <strong>${roles[role].label}</strong>
+                            <br>${roles[role].user}
+                        </button>
+                    `).join("")}
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>Ruolo selezionato</h3>
+            <strong>${roles[currentRole].user}</strong>
+            <p>${roles[currentRole].description}</p>
+            <button onclick="navigate('dashboard')">
+                Apri il cruscotto
+            </button>
+        </div>
+    `;
+}
+
+function renderFlows() {
+    return `
+        <h2>Flussi informativi aziendali</h2>
+
+        <div class="panel">
+            <h3>Flusso orizzontale</h3>
+            <div class="flow">
+                <div class="flow-node">Vendite</div>
+                <span class="flow-arrow">&harr;</span>
+                <div class="flow-node">Magazzino</div>
+                <span class="flow-arrow">&harr;</span>
+                <div class="flow-node">Produzione</div>
+            </div>
+            <p>Scambio di informazioni tra funzioni aziendali.</p>
+        </div>
+
+        <div class="panel">
+            <h3>Flusso verticale ascendente</h3>
+            <div class="flow">
+                <div class="flow-node">Dati operativi</div>
+                <span class="flow-arrow">&rarr;</span>
+                <div class="flow-node">Report tattici</div>
+                <span class="flow-arrow">&rarr;</span>
+                <div class="flow-node">KPI strategici</div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>Flusso verticale discendente</h3>
+            <div class="flow">
+                <div class="flow-node">Obiettivi</div>
+                <span class="flow-arrow">&rarr;</span>
+                <div class="flow-node">Pianificazione</div>
+                <span class="flow-arrow">&rarr;</span>
+                <div class="flow-node">Attivita operative</div>
+            </div>
+        </div>
+    `;
+}
+
+function renderPage() {
+    const content = document.getElementById("content");
+
+    if (currentPage === "dashboard") {
+        content.innerHTML = renderDashboard();
+        return;
+    }
+
+    if (currentPage === "anthony") {
+        content.innerHTML = renderAnthony();
+        return;
+    }
+
+    if (currentPage === "flows") {
+        content.innerHTML = renderFlows();
+        return;
+    }
+
+    const item = menuGroups
+        .flatMap(group => group.items)
+        .find(([id]) => id === currentPage);
+
+    content.innerHTML = `
+        <h2>${item ? item[1] : currentPage}</h2>
+
+        <p class="subtitle">${descriptions[currentPage] || ""}</p>
+
+        <div class="panel">
+            <h3>Area di lavoro</h3>
+            <p>Utente: ${roles[currentRole].user}</p>
+            <p>Livello: ${roles[currentRole].label}</p>
+        </div>
+
+        <div class="notice">
+            Modulo predisposto per il collegamento
+            al database aziendale condiviso.
+            Le funzionalita transazionali non sono ancora attive.
+        </div>
+    `;
+}
+
+document.getElementById("role").addEventListener(
+    "change",
+    event => changeRole(event.target.value)
+);
+
+renderMenu();
+renderPage();
+
+// DATABASE_UI_V1
+
+DB.init();
+
+const tableLabels = {
+    products: "Prodotti",
+    customers: "Clienti",
+    suppliers: "Fornitori",
+    employees: "Dipendenti",
+    salesOrders: "Ordini di vendita",
+    purchaseOrders: "Ordini di acquisto",
+    productionOrders: "Ordini di produzione",
+    shipments: "Spedizioni",
+    invoices: "Fatture",
+    payments: "Pagamenti",
+    stockMovements: "Movimenti di magazzino",
+    projects: "Progetti",
+    assets: "Asset aziendali",
+    crmActivities: "CRM",
+    scmActivities: "SCM",
+    sfaActivities: "SFA",
+    integrationMessages: "Messaggi EAI",
+    warehouseSnapshots: "Data Warehouse",
+    events: "Registro eventi"
+};
+
+let selectedTable = "products";
+
+function escapeHTML(value) {
+    return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+}
+
+function renderTable(records) {
+
+    if (records.length === 0) {
+        return "<p>Nessun record presente.</p>";
+    }
+
+    const columns = [...new Set(
+        records.flatMap(record => Object.keys(record))
+    )];
+
+    return `
+        <div class="table-wrapper">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        ${columns.map(c =>
+                            `<th>${escapeHTML(c)}</th>`
+                        ).join("")}
+                    </tr>
+                </thead>
+
+                <tbody>
+                    ${records.map(record => `
+                        <tr>
+                            ${columns.map(c => `
+                                <td>${escapeHTML(record[c])}</td>
+                            `).join("")}
+                        </tr>
+                    `).join("")}
+                </tbody>
+            </table>
+        </div>
+    `;
+}
+
+function selectDatabaseTable(table) {
+    selectedTable = table;
+    renderPage();
+}
+
+function resetDatabase() {
+
+    if (!confirm("Ripristinare tutti i dati iniziali?")) {
+        return;
+    }
+
+    DB.reset();
+    renderPage();
+}
+
+function renderDatabase() {
+
+    const records = DB.get(selectedTable);
+
+    return `
+        <h2>Database aziendale condiviso</h2>
+
+        <p class="subtitle">
+            Esplora gli archivi utilizzati dai moduli ERP.
+        </p>
+
+        ${makeCards([
+            ["Prodotti", DB.get("products").length, "Anagrafica"],
+            ["Clienti", DB.get("customers").length, "Anagrafica"],
+            ["Fornitori", DB.get("suppliers").length, "Anagrafica"],
+            ["Dipendenti", DB.get("employees").length, "Personale"]
+        ])}
+
+        <div class="panel">
+            <h3>Esplora le tabelle</h3>
+
+            <select onchange="selectDatabaseTable(this.value)">
+                ${Object.entries(tableLabels).map(([id,label]) => `
+                    <option value="${id}"
+                        ${selectedTable === id ? "selected" : ""}>
+                        ${label}
+                    </option>
+                `).join("")}
+            </select>
+
+            <p>Numero record: ${records.length}</p>
+
+            ${renderTable(records)}
+        </div>
+
+        <div class="panel">
+            <h3>Persistenza dei dati</h3>
+
+            <p>
+                LocalStorage:
+                ${DB.persistent ? "Disponibile" : "Non disponibile"}
+            </p>
+
+            <button onclick="resetDatabase()">
+                Ripristina dati dimostrativi
+            </button>
+        </div>
+    `;
+}
+
+function renderEvents() {
+
+    return `
+        <h2>Registro degli eventi ERP</h2>
+
+        <p class="subtitle">
+            Tracciamento dei flussi informativi aziendali.
+        </p>
+
+        <div class="panel">
+            ${renderTable(EventBus.history())}
+        </div>
+    `;
+}
+
+function renderWarehouse() {
+
+    const products = DB.get("products").map(product => ({
+        Codice: product.id,
+        Prodotto: product.name,
+        Giacenza: product.stock,
+        Riservati: product.reserved,
+        Disponibili: DB.availableStock(product.id),
+        "Soglia riordino": product.reorderPoint
+    }));
+
+    return `
+        <h2>Magazzino</h2>
+
+        <p class="subtitle">
+            Situazione delle scorte dalla base dati condivisa.
+        </p>
+
+        <div class="panel">
+            ${renderTable(products)}
+        </div>
+
+        <div class="notice">
+            Disponibilita = Giacenza fisica - Quantita riservata.
+        </div>
+    `;
+}
+
+const originalRenderPage = renderPage;
+
+renderPage = function() {
+
+    const content = document.getElementById("content");
+
+    if (currentPage === "database") {
+        content.innerHTML = renderDatabase();
+        return;
+    }
+
+    if (currentPage === "events") {
+        content.innerHTML = renderEvents();
+        return;
+    }
+
+    if (currentPage === "warehouse") {
+        content.innerHTML = renderWarehouse();
+        return;
+    }
+
+    originalRenderPage();
+};
+
+renderPage();
+

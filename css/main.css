@@ -1,0 +1,268 @@
+﻿:root {
+    --primary: #176b87;
+    --sidebar: #172638;
+    --background: #f0f4f8;
+    --text: #243447;
+    --green: #168579;
+    --border: #dce3eb;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 18px 26px;
+    border-bottom: 1px solid var(--border);
+}
+
+.topbar h1 {
+    margin: 0;
+    font-size: 23px;
+    color: var(--primary);
+}
+
+.user-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+select, input, button {
+    font: inherit;
+    padding: 10px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+}
+
+button {
+    cursor: pointer;
+}
+
+.layout {
+    display: flex;
+    min-height: calc(100vh - 130px);
+}
+
+#sidebar {
+    width: 250px;
+    flex-shrink: 0;
+    padding: 15px;
+    background: var(--sidebar);
+    color: white;
+}
+
+.menu-title {
+    margin: 24px 10px 8px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #a4b7ca;
+    text-transform: uppercase;
+}
+
+.menu-item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    color: #dce6ef;
+    padding: 10px 12px;
+    margin: 3px 0;
+}
+
+.menu-item:hover,
+.menu-item.active {
+    background: var(--primary);
+    color: white;
+}
+
+#workspace {
+    padding: 28px;
+    flex: 1;
+    min-width: 0;
+}
+
+h2 {
+    margin-top: 0;
+    font-size: 28px;
+}
+
+.subtitle {
+    color: #69798a;
+    margin-bottom: 25px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.card, .panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 3px 10px #00000006;
+}
+
+.card-label {
+    color: #68798b;
+    font-size: 14px;
+}
+
+.card-value {
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 12px 0;
+}
+
+.panel {
+    margin-bottom: 20px;
+}
+
+.panel h3 {
+    margin-top: 0;
+}
+
+.pyramid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 20px 0;
+}
+
+.pyramid-level {
+    border: 3px solid transparent;
+    padding: 18px 5px;
+    color: white;
+    text-align: center;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.pyramid-level.selected {
+    border-color: #243447;
+    box-shadow: 0 0 0 3px #dce3eb;
+}
+
+.strategic {
+    width: 35%;
+    background: #7955a5;
+}
+
+.tactical {
+    width: 65%;
+    background: #286ba5;
+}
+
+.operational {
+    width: 95%;
+    background: #268475;
+}
+
+.flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.flow-node {
+    background: #e7f2f7;
+    border: 1px solid #aac9db;
+    padding: 14px;
+    border-radius: 7px;
+}
+
+.flow-arrow {
+    color: var(--primary);
+    font-size: 25px;
+}
+
+.notice {
+    border-left: 4px solid var(--primary);
+    background: #edf5f9;
+    padding: 15px;
+    line-height: 1.6;
+}
+
+footer {
+    background: white;
+    text-align: center;
+    padding: 16px;
+    color: #68798b;
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+}
+
+@media (max-width: 800px) {
+    .topbar {
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .layout {
+        flex-direction: column;
+    }
+
+    #sidebar {
+        width: 100%;
+    }
+
+    #workspace {
+        padding: 16px;
+    }
+}
+
+/* Tabelle database ERP */
+
+.table-wrapper {
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.data-table th {
+    background: #176b87;
+    color: white;
+    padding: 14px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.data-table td {
+    padding: 13px;
+    border-bottom: 1px solid #dce3eb;
+    white-space: nowrap;
+}
+
+.data-table tbody tr:nth-child(even) {
+    background: #f3f7fa;
+}
+
+.data-table tbody tr:hover {
+    background: #e0eff5;
+}

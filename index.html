@@ -1,0 +1,49 @@
+﻿<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grovox ERP Lab</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div>
+        <h1>GROVOX ERP LAB</h1>
+        <small>Grovox Technologies S.r.l.</small>
+    </div>
+
+    <div class="user-area">
+        <label for="role">Livello aziendale</label>
+        <select id="role">
+            <option value="operational">Operativo</option>
+            <option value="tactical">Tattico</option>
+            <option value="strategic">Strategico</option>
+        </select>
+    </div>
+</header>
+
+<div class="layout">
+
+    <aside id="sidebar"></aside>
+
+    <main id="workspace">
+        <div id="content"></div>
+    </main>
+
+</div>
+
+<footer>
+    Grovox ERP Lab v0.1.0-alpha.1 |
+    Laboratorio didattico GPOI - 5 PIT
+</footer>
+
+<script src="data/demo-data.js"></script>
+<script src="js/core/database.js"></script>
+<script src="js/core/events.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
+

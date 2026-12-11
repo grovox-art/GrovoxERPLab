@@ -523,3 +523,178 @@ renderPage = function() {
 
 renderPage();
 
+
+// USER_PERMISSIONS_V1
+
+Auth.init();
+
+currentRole = Auth.role();
+
+const userArea = document.querySelector(".user-area");
+
+userArea.innerHTML = `
+    <div>
+        <label for="employee">Utente aziendale</label>
+        <select id="employee"></select>
+    </div>
+
+    <div>
+        <label>Livello Anthony</label>
+        <div id="active-role"></div>
+    </div>
+`;
+
+function refreshUserSelector() {
+
+    const levelNames = {
+        operational: "Operativo",
+        tactical: "Tattico",
+        strategic: "Strategico"
+    };
+
+    document.getElementById("employee").innerHTML =
+        Auth.users().map(user => `
+            <option value="${escapeHTML(user.id)}">
+                ${escapeHTML(user.name)} -
+                ${escapeHTML(user.department)}
+            </option>
+        `).join("");
+
+    document.getElementById("employee").value =
+        Auth.user().id;
+
+    document.getElementById("active-role").textContent =
+        levelNames[Auth.role()];
+}
+
+function switchEmployee(userId) {
+
+    Auth.login(userId);
+
+    currentRole = Auth.role();
+
+    if (!Permissions.canRead(currentPage)) {
+        currentPage = "dashboard";
+    }
+
+    refreshUserSelector();
+    renderMenu();
+    renderPage();
+}
+
+document.getElementById("employee")
+    .addEventListener("change", event => {
+        switchEmployee(event.target.value);
+    });
+
+changeRole = function(role) {
+
+    const employee = Auth.users().find(
+        user => user.role === role
+    );
+
+    if (employee) {
+        switchEmployee(employee.id);
+    }
+};
+
+renderMenu = function() {
+
+    document.getElementById("sidebar").innerHTML =
+        menuGroups.map(group => `
+
+            <div class="menu-title">
+                ${group.title}
+            </div>
+
+            ${group.items.map(([id,label]) => {
+
+                const access = Permissions.access(id);
+
+                const accessLabels = {
+                    manage: "G",
+                    read: "L",
+                    none: "X"
+                };
+
+                return `
+                    <button
+                        class="menu-item
+                        ${currentPage === id ? "active" : ""}
+                        ${access === "none" ? "locked" : ""}"
+                        onclick="navigate('${id}')"
+                        title="${Permissions.label(id)}">
+
+                        <span>${label}</span>
+
+                        <span class="access-tag access-${access}">
+                            ${accessLabels[access]}
+                        </span>
+                    </button>
+                `;
+
+            }).join("")}
+
+        `).join("");
+};
+
+const renderPageBeforePermissions = renderPage;
+
+renderPage = function() {
+
+    const content = document.getElementById("content");
+
+    if (!Permissions.canRead(currentPage)) {
+
+        content.innerHTML = `
+            <h2>Accesso non autorizzato</h2>
+
+            <div class="panel denied-panel">
+                <h3>Modulo non disponibile</h3>
+
+                <p>
+                    L'utente
+                    <strong>
+                        ${escapeHTML(Auth.user().name)}
+                    </strong>
+                    non dispone delle autorizzazioni
+                    per accedere a questo modulo.
+                </p>
+
+                <p>
+                    Reparto:
+                    ${escapeHTML(Auth.user().department)}
+                </p>
+
+                <button onclick="navigate('dashboard')">
+                    Torna al cruscotto
+                </button>
+            </div>
+        `;
+
+        return;
+    }
+
+    renderPageBeforePermissions();
+
+    const access = Permissions.access(currentPage);
+
+    const banner = document.createElement("div");
+
+    banner.className = "permission-banner";
+
+    banner.innerHTML = `
+        <strong>${escapeHTML(Auth.user().name)}</strong>
+        |
+        ${escapeHTML(Auth.user().department)}
+        |
+        ${escapeHTML(Permissions.label(currentPage))}
+    `;
+
+    content.prepend(banner);
+};
+
+refreshUserSelector();
+renderMenu();
+renderPage();
+

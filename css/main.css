@@ -266,3 +266,74 @@ footer {
 .data-table tbody tr:hover {
     background: #e0eff5;
 }
+
+/* USER_PERMISSIONS_STYLE_V1 */
+
+.user-area label {
+    display: block;
+    font-size: 12px;
+    color: #68798b;
+    margin-bottom: 5px;
+}
+
+#active-role {
+    padding: 10px 14px;
+    background: #e7f2f7;
+    border-radius: 6px;
+    font-weight: bold;
+    color: #176b87;
+}
+
+.menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.menu-item.locked {
+    opacity: 0.48;
+}
+
+.access-tag {
+    display: inline-block;
+    min-width: 22px;
+    padding: 3px 5px;
+    border-radius: 4px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.access-manage {
+    background: #268475;
+    color: white;
+}
+
+.access-read {
+    background: #286ba5;
+    color: white;
+}
+
+.access-none {
+    background: #536579;
+    color: white;
+}
+
+.permission-banner {
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    border: 1px solid #dce3eb;
+    border-radius: 6px;
+    background: white;
+    font-size: 13px;
+}
+
+.denied-panel {
+    border-left: 5px solid #c0392b;
+}
+
+.denied-panel h3 {
+    color: #c0392b;
+}
+

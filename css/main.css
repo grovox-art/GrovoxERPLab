@@ -388,3 +388,158 @@ footer {
     font-size: 24px;
 }
 
+
+/* WAREHOUSE_STYLE_V1 */
+
+.warehouse-product {
+    margin: 18px 0 24px;
+}
+
+.warehouse-stockbar {
+    display: flex;
+    height: 34px;
+    background: #e2e8f0;
+    border-radius: 6px;
+    overflow: hidden;
+    margin: 8px 0;
+}
+
+.warehouse-reserved,
+.warehouse-available {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    overflow: hidden;
+    transition: width 0.3s;
+}
+
+.warehouse-reserved {
+    background: #d69a36;
+}
+
+.warehouse-available {
+    background: #268475;
+}
+
+.warehouse-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+.warehouse-legend span:first-child {
+    color: #825315;
+}
+
+.warehouse-legend span:last-child {
+    color: #268475;
+}
+
+
+/* SALES_COVERAGE_STYLE_V1 */
+
+.sales-coverage-card {
+    border: 1px solid #dce3eb;
+    border-radius: 8px;
+    padding: 18px;
+    margin: 15px 0;
+    background: #f8fafc;
+}
+
+.sales-coverage-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.sales-coverage-bar {
+    display: flex;
+    height: 32px;
+    overflow: hidden;
+    border-radius: 6px;
+    background: #e2e8f0;
+    margin: 12px 0;
+}
+
+.coverage-reserved,
+.coverage-shipped,
+.coverage-missing {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-weight: 600;
+    overflow: hidden;
+    transition: width 0.3s;
+}
+
+.coverage-reserved {
+    background: #268475;
+}
+
+.coverage-shipped {
+    background: #176b87;
+}
+
+.coverage-missing {
+    background: #d69a36;
+}
+
+.coverage-success {
+    color: #268475;
+    font-weight: 600;
+}
+
+.coverage-warning {
+    color: #825315;
+    font-weight: 600;
+}
+
+.sales-coverage-values {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(85px, 1fr));
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.sales-coverage-values div {
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    background: white;
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+.sales-coverage-values strong {
+    margin-top: 5px;
+    font-size: 22px;
+}
+
+.sales-coverage-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+.sales-coverage-legend span:nth-child(1) {
+    color: #268475;
+}
+
+.sales-coverage-legend span:nth-child(2) {
+    color: #825315;
+}
+
+.sales-coverage-legend span:nth-child(3) {
+    color: #176b87;
+}
+

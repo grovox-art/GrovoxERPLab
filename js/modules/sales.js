@@ -304,6 +304,16 @@ function renderSales() {
             ${renderTable(orders)}
         </div>
 
+        ${renderSalesCoverage()}
+
+        <div class="panel">
+            <h3>Legenda copertura ordini</h3>
+            <p>
+                La copertura comprende la merce
+                riservata e quella gia spedita.
+            </p>
+        </div>
+
         <div class="panel">
             <h3>Integrazione tra moduli</h3>
 
@@ -422,4 +432,177 @@ function submitSalesOrder(event) {
         alert(error.message);
     }
 }
+
+
+// SALES_COVERAGE_V1
+
+function salesCoverage(order) {
+
+    const quantity = order.quantity;
+    const reserved = order.reserved;
+    const shipped = order.shipped;
+
+    const missing = Math.max(
+        0,
+        quantity - reserved - shipped
+    );
+
+    const percent = value =>
+        quantity > 0
+            ? value / quantity * 100
+            : 0;
+
+    return {
+        quantity,
+        reserved,
+        shipped,
+        missing,
+        reservedPercent: percent(reserved),
+        shippedPercent: percent(shipped),
+        missingPercent: percent(missing),
+        coverage: percent(reserved + shipped)
+    };
+}
+
+function renderSalesCoverage() {
+
+    const orders = Sales.orders();
+
+    return `
+        <div class="panel">
+
+            <h3>Copertura degli ordini clienti</h3>
+
+            ${orders.map(order => {
+
+                const c = salesCoverage(order);
+
+                const customer = DB.find(
+                    "customers", order.customerId
+                );
+
+                const product = DB.find(
+                    "products", order.productId
+                );
+
+                return `
+                    <div class="sales-coverage-card">
+
+                        <div class="sales-coverage-header">
+
+                            <strong>
+                                ${escapeHTML(order.id)}
+                            </strong>
+
+                            <span class="${
+                                c.missing > 0
+                                    ? "coverage-warning"
+                                    : "coverage-success"
+                            }">
+
+                                ${escapeHTML(order.status)}
+
+                            </span>
+
+                        </div>
+
+                        <p>
+
+                            ${escapeHTML(
+                                customer?.name
+                                || order.customerId
+                            )}
+
+                            -
+
+                            ${escapeHTML(
+                                product?.name
+                                || order.productId
+                            )}
+
+                        </p>
+
+                        <div class="sales-coverage-header">
+
+                            <span>Copertura ordine</span>
+
+                            <strong>
+                                ${c.coverage.toLocaleString(
+                                    "it-IT",
+                                    {
+                                        maximumFractionDigits: 2
+                                    }
+                                )}%
+                            </strong>
+
+                        </div>
+
+                        <div class="sales-coverage-bar">
+
+                            <div class="coverage-shipped"
+                                 style="width:${c.shippedPercent}%">
+
+                                ${c.shipped || ""}
+
+                            </div>
+
+                            <div class="coverage-reserved"
+                                 style="width:${c.reservedPercent}%">
+
+                                ${c.reserved || ""}
+
+                            </div>
+
+                            <div class="coverage-missing"
+                                 style="width:${c.missingPercent}%">
+
+                                ${c.missing || ""}
+
+                            </div>
+
+                        </div>
+
+                        <div class="sales-coverage-values">
+
+                            <div>
+                                Richiesti
+                                <strong>${c.quantity}</strong>
+                            </div>
+
+                            <div>
+                                Riservati
+                                <strong>${c.reserved}</strong>
+                            </div>
+
+                            <div>
+                                Spediti
+                                <strong>${c.shipped}</strong>
+                            </div>
+
+                            <div>
+                                Mancanti
+                                <strong>${c.missing}</strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+                `;
+
+            }).join("")}
+
+            <div class="sales-coverage-legend">
+
+                <span>Verde: riservati</span>
+
+                <span>Arancione: mancanti</span>
+
+                <span>Blu: spediti</span>
+
+            </div>
+
+        </div>
+    `;
+}
+
 

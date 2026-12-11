@@ -737,3 +737,48 @@ renderPage = function() {
 
 renderPage();
 
+
+// WAREHOUSE_MODULE_V1
+
+const renderPageBeforeWarehouse = renderPage;
+
+renderPage = function() {
+
+    if (
+        currentPage === "warehouse"
+        && Permissions.canRead("warehouse")
+    ) {
+
+        const content =
+            document.getElementById("content");
+
+        content.innerHTML = `
+            <div class="permission-banner">
+
+                <strong>
+                    ${escapeHTML(Auth.user().name)}
+                </strong>
+
+                |
+
+                ${escapeHTML(Auth.user().department)}
+
+                |
+
+                ${escapeHTML(Permissions.label("warehouse"))}
+
+            </div>
+
+            ${renderWarehouseModule()}
+        `;
+
+        updateWarehousePreview();
+
+        return;
+    }
+
+    renderPageBeforeWarehouse();
+};
+
+renderPage();
+

@@ -782,3 +782,83 @@ renderPage = function() {
 
 renderPage();
 
+
+// ERP_COMPLETE_MODULES_V1
+
+const renderPageBeforeCompleteERP = renderPage;
+
+renderPage = function() {
+
+    const modules = [
+
+        "purchases",
+        "production",
+        "distribution",
+        "accounting",
+        "controlling",
+        "hr",
+        "projects",
+        "assets",
+        "crm",
+        "scm",
+        "sfa",
+        "eai",
+        "dw",
+        "olap",
+        "dss",
+        "dashboard",
+        "scenarios"
+    ];
+
+    if (
+        modules.includes(currentPage) &&
+        Permissions.canRead(currentPage)
+    ) {
+
+        const content =
+            document.getElementById("content");
+
+        content.innerHTML = `
+
+            <div class="permission-banner">
+
+                <strong>
+                    ${escapeHTML(Auth.user().name)}
+                </strong>
+
+                |
+
+                ${escapeHTML(Auth.user().department)}
+
+                |
+
+                ${escapeHTML(
+                    Permissions.label(currentPage)
+                )}
+
+            </div>
+
+            ${ERPUI[currentPage]()}
+
+        `;
+
+        return;
+    }
+
+    renderPageBeforeCompleteERP();
+
+    if (
+        currentPage === "warehouse" &&
+        Permissions.canRead("warehouse")
+    ) {
+
+        document.getElementById("content")
+            .insertAdjacentHTML(
+                "beforeend",
+                ERPUI.receipts()
+            );
+    }
+};
+
+renderPage();
+

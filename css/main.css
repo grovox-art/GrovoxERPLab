@@ -543,3 +543,65 @@ footer {
     color: #176b87;
 }
 
+
+/* ERP_COMPLETE_STYLE_V1 */
+
+.panel {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.panel table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.panel th {
+    background: #e8eef5;
+    color: #23384d;
+    text-align: left;
+}
+
+.panel th,
+.panel td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #dce3eb;
+    vertical-align: top;
+}
+
+.panel tr:hover td {
+    background: #f3f7fa;
+}
+
+.panel form {
+    padding: 12px 0;
+}
+
+.panel input,
+.panel select {
+    box-sizing: border-box;
+    padding: 10px;
+    border: 1px solid #b9c8d6;
+    border-radius: 6px;
+}
+
+.panel ol {
+    padding-left: 26px;
+    line-height: 1.9;
+}
+
+#dss-result {
+    margin-top: 20px;
+}
+
+@media (max-width: 700px) {
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sales-coverage-values {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+

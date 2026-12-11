@@ -698,3 +698,42 @@ refreshUserSelector();
 renderMenu();
 renderPage();
 
+
+// SALES_MODULE_V1
+
+const renderPageBeforeSales = renderPage;
+
+renderPage = function() {
+
+    if (
+        currentPage === "sales"
+        && Permissions.canRead("sales")
+    ) {
+
+        const content =
+            document.getElementById("content");
+
+        content.innerHTML = `
+            <div class="permission-banner">
+                <strong>
+                    ${escapeHTML(Auth.user().name)}
+                </strong>
+                |
+                ${escapeHTML(Auth.user().department)}
+                |
+                ${escapeHTML(Permissions.label("sales"))}
+            </div>
+
+            ${renderSales()}
+        `;
+
+        updateSalesPreview();
+
+        return;
+    }
+
+    renderPageBeforeSales();
+};
+
+renderPage();
+

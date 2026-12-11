@@ -337,3 +337,54 @@ footer {
     color: #c0392b;
 }
 
+
+/* SALES_STYLE_V1 */
+
+.form-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.form-grid label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-grid select,
+.form-grid input {
+    width: 100%;
+    background: white;
+}
+
+.primary-button {
+    background: #176b87;
+    color: white;
+    border: 0;
+    font-weight: 600;
+    padding: 14px 22px;
+    margin-top: 20px;
+}
+
+.primary-button:hover {
+    background: #12566d;
+}
+
+.primary-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.warning-notice {
+    background: #fff4df;
+    border-left-color: #d69a36;
+    color: #825315;
+}
+
+#sales-preview .card-value {
+    font-size: 24px;
+}
+

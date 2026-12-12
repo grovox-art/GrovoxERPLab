@@ -119,7 +119,7 @@ Grovox
 
 ## Scenari didattici guidati
 
-La versione 0.2.0-alpha.5 introduce 12 scenari
+La versione 0.2.0-alpha.6 introduce 12 scenari
 operativi interattivi:
 
 1. Ciclo attivo completo.
@@ -144,4 +144,21 @@ di avanzamento degli studenti.
 
 Le operazioni ERP devono essere effettuate
 manualmente nei moduli aziendali.
+
+
+
+## Laboratorio assistito persistente
+
+La versione 0.2.0-alpha.6 introduce una modalita
+di esecuzione degli scenari con due pannelli.
+
+La guida rimane visibile durante l'utilizzo
+dei moduli ERP, il cambio utente, la registrazione
+delle operazioni e la consultazione dei dati.
+
+Componente:
+
+js/simulation/guided-lab.js
+
+L'avanzamento viene conservato nel browser.
 

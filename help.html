@@ -383,7 +383,7 @@ summary {
 
 <p>Manuale operativo e guida alla progettazione del simulatore ERP</p>
 
-<p>Versione 0.2.0-alpha.5 | GPOI | Classe quinta Perito Informatico</p>
+<p>Versione 0.2.0-alpha.6 | GPOI | Classe quinta Perito Informatico</p>
 
 <div class="toolbar">
 
@@ -1726,6 +1726,54 @@ un ordine, una fattura o un incasso effettivo.
 
 <section id="ciclo-attivo">
 
+
+<div id="persistent-lab-info" class="note">
+
+<h3>Modalita laboratorio assistito persistente</h3>
+
+<p>
+Durante uno scenario, il pulsante Apri modulo
+operativo mantiene visibile la guida mentre
+viene aperta la pagina gestionale dell'ERP.
+</p>
+
+<p>
+Il pannello della guida mostra il passaggio corrente,
+l'utente richiesto, le istruzioni operative,
+i risultati attesi e i flussi informativi coinvolti.
+</p>
+
+<p>
+La registrazione delle operazioni non chiude
+il laboratorio.
+</p>
+
+<p>
+Dopo aver confrontato i risultati, contrassegnare
+il passaggio come verificato e premere Successivo.
+Il simulatore propone il cambio utente quando
+necessario e apre il modulo del nuovo passaggio.
+</p>
+
+<p>
+Registro eventi e Verifica database permettono
+di consultare le informazioni senza perdere
+la guida dello scenario.
+</p>
+
+<p>
+Per ritornare alla normale navigazione ERP,
+utilizzare Esci dal laboratorio.
+Le spunte gia registrate vengono conservate.
+</p>
+
+<p>
+Il completamento dei passaggi e dichiarato
+dallo studente e non certificato automaticamente.
+</p>
+
+</div>
+
 <div id="guided-lab-info" class="note">
 
 <h3>Laboratorio con scenari interattivi</h3>
@@ -2301,7 +2349,7 @@ informazioni vengono condivise tra i reparti.</p>
 
 <footer>
 Grovox ERP Lab - Help online |
-Versione 0.2.0-alpha.5 |
+Versione 0.2.0-alpha.6 |
 Simulatore didattico GPOI
 </footer>
 
@@ -2455,4 +2503,5 @@ if (location.hash) revealHashSection();
 
 </body>
 </html>
+
 

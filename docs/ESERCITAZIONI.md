@@ -283,3 +283,4 @@ Alessandro ha raggiunto una percentuale
 maggiore del proprio obiettivo commerciale.
 
 
+

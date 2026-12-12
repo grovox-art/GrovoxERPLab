@@ -188,3 +188,24 @@ Le verifiche riguardano lo stato del database.
 Le attivita di osservazione richiedono
 ancora la conferma dello studente.
 
+
+## Educational ERP Interface
+
+Versione 0.2.0-alpha.8.
+
+- Distinzione tra dati effettivi e simulati.
+- Anteprime facoltative.
+- Valorizzazione analitica delle scorte.
+- Spiegazione dinamica dei calcoli economici.
+- Provenienza dei dati e formule numeriche.
+- Riepilogo delle transazioni.
+- Visualizzazione dei flussi informativi.
+- Modalita libera e guidata.
+- Supporto ai dodici scenari.
+
+Componenti:
+
+- js/core/educational-ui.js
+- js/core/educational-calculations.js
+- js/simulation/guided-operations.js
+

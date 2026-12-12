@@ -383,7 +383,7 @@ summary {
 
 <p>Manuale operativo e guida alla progettazione del simulatore ERP</p>
 
-<p>Versione 0.2.0-alpha.7 | GPOI | Classe quinta Perito Informatico</p>
+<p>Versione 0.2.0-alpha.8 | GPOI | Classe quinta Perito Informatico</p>
 
 <div class="toolbar">
 
@@ -1728,6 +1728,110 @@ un ordine, una fattura o un incasso effettivo.
 
 
 
+
+
+<div id="educational-calculations-info" class="note">
+
+<h3>Come vengono calcolati gli importi?</h3>
+
+<p>
+I prospetti di calcolo mostrano la provenienza
+dei dati, la formula generale, la sostituzione
+numerica e l'interpretazione del risultato.
+</p>
+
+<h4>Valore del magazzino</h4>
+
+<p>
+Somma delle giacenze fisiche moltiplicate
+per i rispettivi costi unitari.
+Il prezzo di vendita non viene utilizzato.
+</p>
+
+<table>
+<tr>
+<th>Prodotto</th><th>Pezzi</th>
+<th>Costo unitario</th><th>Valore</th>
+</tr>
+<tr>
+<td>P001</td><td>85</td>
+<td>65 EUR</td><td>5525 EUR</td>
+</tr>
+<tr>
+<td>P002</td><td>120</td>
+<td>42 EUR</td><td>5040 EUR</td>
+</tr>
+<tr>
+<td>P003</td><td>45</td>
+<td>145 EUR</td><td>6525 EUR</td>
+</tr>
+<tr>
+<td>Totale</td><td>250</td>
+<td>-</td><td>17090 EUR</td>
+</tr>
+</table>
+
+<p>
+Esempio relativo alla prima ricezione
+dello scenario SC01.
+I prospetti operativi utilizzano invece
+i valori correnti del database.
+</p>
+
+<h4>Ordini e contabilità</h4>
+
+<p>
+Il valore di un ordine cliente utilizza
+il prezzo unitario. Un ordine fornitore
+utilizza il costo unitario.
+Il fatturato deriva dalle fatture attive,
+mentre la liquidita cambia con gli incassi
+e i pagamenti.
+</p>
+
+<h4>Previsioni e dati storici</h4>
+
+<p>
+Le previsioni SFA non rappresentano fatturato.
+Le simulazioni DSS non modificano il database.
+Gli snapshot del Data Warehouse conservano
+i valori storici acquisiti.
+</p>
+
+</div>
+
+<div id="educational-ui-info" class="note">
+
+<h3>Interfaccia ERP didattica</h3>
+
+<p>
+Il simulatore distingue dati effettivi,
+pianificati, storici, risultati attesi
+e simulazioni.
+</p>
+
+<p>
+Le anteprime di Vendite e Magazzino sono
+inizialmente nascoste. Aprirle esplicitamente
+per osservare gli effetti di una operazione
+non ancora registrata.
+</p>
+
+<p>
+Dopo una operazione il riepilogo presenta
+le variazioni degli indicatori, i record
+modificati e i nuovi eventi.
+</p>
+
+<p>
+Durante gli scenari viene evidenziata
+la funzione pertinente al passaggio.
+Mostra tutte le funzioni ripristina
+le operazioni autorizzate.
+</p>
+
+</div>
+
 <div id="smart-validation-info" class="note">
 
 <h3>Verifica automatica degli scenari</h3>
@@ -2409,7 +2513,7 @@ informazioni vengono condivise tra i reparti.</p>
 
 <footer>
 Grovox ERP Lab - Help online |
-Versione 0.2.0-alpha.7 |
+Versione 0.2.0-alpha.8 |
 Simulatore didattico GPOI
 </footer>
 
@@ -2563,6 +2667,7 @@ if (location.hash) revealHashSection();
 
 </body>
 </html>
+
 
 
 

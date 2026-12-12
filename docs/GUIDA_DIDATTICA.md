@@ -131,6 +131,7 @@ Totale: 100 punti.
 Il simulatore rappresenta processi semplificati.
 Non sostituisce un ERP aziendale professionale.
 
-La versione alpha ha superato 124 test automatici.
+La versione alpha ha superato 139 test automatici.
 Il collaudo manuale finale non e stato eseguito.
+
 

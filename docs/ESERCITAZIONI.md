@@ -192,3 +192,93 @@ Costi variabili = 150 x 65 = 9750 euro.
 Costi totali = 14750 euro.
 Utile previsto = 3250 euro.
 
+
+
+## Esercizio 17 - Valore opportunita commerciale
+
+Giulia Ferrero propone 100 SmartAir Sensor
+al prezzo unitario di 120 euro.
+
+Soluzione:
+
+100 x 120 = 12000 euro.
+
+## Esercizio 18 - Previsione ponderata
+
+Una opportunita da 12000 euro si trova
+nella fase Trattativa.
+
+Probabilita: 50%.
+
+Soluzione:
+
+12000 x 0,50 = 6000 euro.
+
+## Esercizio 19 - Pipeline commerciale
+
+Un venditore presenta tre opportunita:
+
+- Contatto: 10000 euro.
+- Trattativa: 20000 euro.
+- Offerta: 8000 euro.
+
+Calcolare il valore totale e ponderato.
+
+Soluzione:
+
+Pipeline = 10000 + 20000 + 8000
+         = 38000 euro.
+
+Previsione = 10000 x 0,20
+           + 20000 x 0,50
+           + 8000 x 0,75
+           = 18000 euro.
+
+## Esercizio 20 - Raggiungimento obiettivo
+
+Giulia Ferrero acquisisce un ordine
+di 12000 euro.
+
+Obiettivo mensile: 30000 euro.
+
+Soluzione:
+
+12000 / 30000 x 100 = 40%.
+
+Valore residuo: 18000 euro.
+
+## Esercizio 21 - Integrazione SFA ed ERP
+
+Partendo dal database iniziale,
+convertire una offerta di 100 SmartAir
+Sensor in un ordine cliente.
+
+Soluzione:
+
+- Valore ordine: 12000 euro.
+- Disponibilita iniziale: 50 pezzi.
+- Quantita riservata: 50 pezzi.
+- Carenza: 50 pezzi.
+- Copertura ordine: 50%.
+- Fabbisogno netto: 80 pezzi.
+
+Il modulo SFA genera un ordine ERP
+che coinvolge Vendite, Magazzino
+e Approvvigionamenti.
+
+## Esercizio 22 - Confronto venditori
+
+Giulia acquisisce ordini per 12000 euro.
+Alessandro acquisisce ordini per 12500 euro.
+
+Obiettivi rispettivi: 30000 e 25000 euro.
+
+Soluzione:
+
+Giulia: 12000 / 30000 x 100 = 40%.
+
+Alessandro: 12500 / 25000 x 100 = 50%.
+
+Alessandro ha raggiunto una percentuale
+maggiore del proprio obiettivo commerciale.
+

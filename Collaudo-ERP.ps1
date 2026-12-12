@@ -39,7 +39,8 @@ $suites = @(
     "tests\sales.test.cjs",
     "tests\warehouse.test.cjs",
     "tests\coverage.test.cjs",
-    "tests\erp-integration.test.cjs"
+    "tests\erp-integration.test.cjs",
+    "tests\sfa.test.cjs"
 )
 
 $totalPassed = 0
@@ -100,7 +101,7 @@ if (
     $totalFailed -eq 0 -and
     $syntaxFailed -eq 0 -and
     $suitesFailed -eq 0 -and
-    $totalPassed -eq 124
+    $totalPassed -eq 139
 ) {
 
     Write-Host "COLLAUDO SUPERATO" `
@@ -115,3 +116,4 @@ if (
 
     exit 1
 }
+

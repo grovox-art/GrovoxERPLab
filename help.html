@@ -1,0 +1,2391 @@
+﻿<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+
+<title>Grovox ERP Lab - Help online</title>
+
+<style>
+
+:root {
+    --primary:#174e6b;
+    --accent:#176b87;
+    --green:#268475;
+    --orange:#b7791f;
+    --background:#f4f7fa;
+    --border:#dce4ec;
+    --text:#243447;
+}
+
+* {
+    box-sizing:border-box;
+}
+
+html {
+    scroll-behavior:smooth;
+    scroll-padding-top:20px;
+}
+
+body {
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:var(--background);
+    color:var(--text);
+    line-height:1.75;
+}
+
+header {
+    background:var(--primary);
+    color:white;
+    padding:25px 35px;
+}
+
+header h1 {
+    margin:0;
+    font-size:28px;
+}
+
+header p {
+    margin:5px 0;
+    color:#d5e8f4;
+}
+
+.toolbar {
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:15px;
+}
+
+.button {
+    display:inline-block;
+    border:1px solid #b8cbdc;
+    padding:9px 16px;
+    border-radius:6px;
+    color:var(--primary);
+    background:white;
+    text-decoration:none;
+    font-size:14px;
+    cursor:pointer;
+}
+
+.layout {
+    display:grid;
+    grid-template-columns:290px minmax(0,1fr);
+    min-height:100vh;
+}
+
+nav {
+    background:white;
+    border-right:1px solid var(--border);
+    padding:20px;
+}
+
+nav .navigation {
+    position:sticky;
+    top:15px;
+    max-height:96vh;
+    overflow-y:auto;
+}
+
+nav a {
+    display:block;
+    padding:7px 10px;
+    color:var(--primary);
+    text-decoration:none;
+    border-radius:4px;
+    font-size:14px;
+}
+
+nav a:hover {
+    background:#e8f1f8;
+}
+
+nav h3 {
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    margin:25px 0 7px;
+    color:#60768a;
+}
+
+main {
+    padding:25px;
+    max-width:1250px;
+    width:100%;
+}
+
+section {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:9px;
+    padding:25px;
+    margin-bottom:22px;
+    overflow-wrap:anywhere;
+}
+
+section[hidden] {
+    display:none;
+}
+
+h2 {
+    color:var(--primary);
+    border-bottom:2px solid #dce8f1;
+    padding-bottom:12px;
+    margin-top:0;
+}
+
+h3 {
+    color:var(--accent);
+    margin-top:25px;
+}
+
+h4 {
+    color:var(--text);
+}
+
+.table-wrap {
+    overflow-x:auto;
+    margin:15px 0;
+}
+
+table {
+    width:100%;
+    border-collapse:collapse;
+    font-size:14px;
+}
+
+th,td {
+    padding:10px;
+    border:1px solid var(--border);
+    text-align:left;
+    vertical-align:top;
+}
+
+th {
+    background:#e8f0f7;
+    color:var(--primary);
+}
+
+tr:nth-child(even) td {
+    background:#f8fafc;
+}
+
+.note,.warning,.result,.formula {
+    padding:14px 18px;
+    margin:15px 0;
+    border-radius:5px;
+}
+
+.note {
+    background:#edf5fb;
+    border-left:4px solid var(--accent);
+}
+
+.warning {
+    background:#fff6e5;
+    border-left:4px solid var(--orange);
+}
+
+.result {
+    background:#edf7f3;
+    border-left:4px solid var(--green);
+}
+
+.formula {
+    background:#f1f4f8;
+    font-family:Consolas, monospace;
+    font-size:15px;
+    white-space:pre-wrap;
+}
+
+.flow {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:8px;
+    margin:20px 0;
+}
+
+.flow span {
+    display:inline-block;
+    background:#e7f0f7;
+    border:1px solid #c8dbe8;
+    color:var(--primary);
+    border-radius:6px;
+    padding:10px 14px;
+    font-weight:bold;
+}
+
+.flow b {
+    color:var(--accent);
+}
+
+.pyramid {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:8px;
+    margin:25px 0;
+}
+
+.pyramid div {
+    padding:18px 10px;
+    text-align:center;
+    color:white;
+    border-radius:6px;
+}
+
+.strategic {
+    width:55%;
+    background:#7955a5;
+}
+
+.tactical {
+    width:78%;
+    background:#286ba5;
+}
+
+.operational {
+    width:100%;
+    background:#268475;
+}
+
+#search {
+    width:100%;
+    padding:12px;
+    border:1px solid #b8cbdc;
+    border-radius:5px;
+    font-size:14px;
+}
+
+#searchStatus {
+    font-size:13px;
+    color:#60768a;
+}
+
+#emptyResults {
+    padding:30px;
+    background:white;
+    border-radius:8px;
+}
+
+.permission-G {
+    color:#176f60;
+    font-weight:bold;
+}
+
+.permission-L {
+    color:#286ba5;
+    font-weight:bold;
+}
+
+.permission-X {
+    color:#9b4545;
+}
+
+footer {
+    background:var(--primary);
+    color:white;
+    padding:25px;
+    text-align:center;
+}
+
+details {
+    border:1px solid var(--border);
+    border-radius:6px;
+    padding:12px;
+    margin:10px 0;
+}
+
+summary {
+    cursor:pointer;
+    color:var(--primary);
+    font-weight:bold;
+}
+
+@media(max-width:850px) {
+
+    .layout {
+        grid-template-columns:1fr;
+    }
+
+    nav {
+        border-right:none;
+    }
+
+    nav .navigation {
+        position:static;
+        max-height:350px;
+    }
+
+    main {
+        padding:12px;
+    }
+
+    section {
+        padding:17px;
+    }
+
+    header {
+        padding:20px;
+    }
+}
+
+@media print {
+
+    nav,.toolbar,footer {
+        display:none;
+    }
+
+    .layout {
+        display:block;
+    }
+
+    main {
+        padding:0;
+        max-width:none;
+    }
+
+    body {
+        background:white;
+        font-size:11pt;
+    }
+
+    section {
+        border:none;
+        padding:10px;
+    }
+
+    section[hidden] {
+        display:block !important;
+    }
+
+    h2,h3 {
+        break-after:avoid;
+    }
+
+    table,.formula,.result {
+        break-inside:avoid;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h1>Grovox ERP Lab - Help online</h1>
+
+<p>Manuale operativo e guida alla progettazione del simulatore ERP</p>
+
+<p>Versione 0.2.0-alpha.4 | GPOI | Classe quinta Perito Informatico</p>
+
+<div class="toolbar">
+
+<a class="button" href="index.html">
+    Torna al simulatore
+</a>
+
+<button class="button" onclick="window.print()">
+    Stampa manuale
+</button>
+
+<a class="button" href="#inizio">
+    Introduzione
+</a>
+
+</div>
+
+</header>
+
+<div class="layout">
+
+<nav>
+
+<div class="navigation">
+
+<label for="search"><strong>Cerca nella guida</strong></label>
+
+<input id="search"
+       type="search"
+       placeholder="Es. fattura, SFA, BEP">
+
+<p id="searchStatus" aria-live="polite"></p>
+
+<h3>Introduzione</h3>
+
+<a href="#inizio">1. Primo accesso</a>
+<a href="#azienda">2. Azienda virtuale</a>
+<a href="#architettura">3. Architettura software</a>
+<a href="#database">4. Database e persistenza</a>
+<a href="#anthony">5. Piramide di Anthony</a>
+<a href="#flussi">6. Flussi informativi</a>
+<a href="#utenti">7. Utenti e autorizzazioni</a>
+<a href="#cruscotti">8. Cruscotti aziendali</a>
+
+<h3>Moduli ERP</h3>
+
+<a href="#vendite">9. Vendite</a>
+<a href="#magazzino">10. Magazzino</a>
+<a href="#acquisti">11. Acquisti</a>
+<a href="#produzione">12. Produzione</a>
+<a href="#distribuzione">13. Distribuzione</a>
+<a href="#contabilita">14. Contabilit&agrave;</a>
+<a href="#controllo">15. Controllo di gestione</a>
+<a href="#personale">16. Personale</a>
+<a href="#progetti">17. Progetti</a>
+<a href="#asset">18. Asset aziendali</a>
+
+<h3>Sistemi integrati</h3>
+
+<a href="#crm">19. CRM</a>
+<a href="#scm">20. SCM</a>
+<a href="#sfa">21. SFA</a>
+<a href="#eai">22. EAI</a>
+
+<h3>Business Intelligence</h3>
+
+<a href="#dw">23. Data Warehouse</a>
+<a href="#olap">24. OLAP</a>
+<a href="#dss">25. DSS e BEP</a>
+
+<h3>Laboratorio</h3>
+
+<a href="#ciclo-attivo">26. Ciclo attivo</a>
+<a href="#ciclo-passivo">27. Ciclo passivo</a>
+<a href="#scenario-produzione">28. Scenario produzione</a>
+<a href="#scenario-sfa">29. Scenario commerciale</a>
+<a href="#scenario-bi">30. Scenario direzionale</a>
+<a href="#scenario-organizzazione">31. Risorse aziendali</a>
+<a href="#formule">32. Formulario</a>
+<a href="#problemi">33. Risoluzione problemi</a>
+<a href="#glossario">34. Glossario</a>
+<a href="#limiti">35. Limiti del prototipo</a>
+
+</div>
+
+</nav>
+
+<main id="manual">
+
+<div id="emptyResults" hidden>
+Nessun argomento trovato. Provare una parola differente.
+</div>
+
+<section id="inizio">
+
+<h2>1. Introduzione e primo accesso</h2>
+
+<p>Grovox ERP Lab &egrave; un simulatore didattico di un
+sistema ERP, Enterprise Resource Planning, cio&egrave;
+un sistema integrato per la gestione delle risorse
+e dei processi aziendali.</p>
+
+<p>Lo scopo del simulatore &egrave; comprendere come
+le operazioni di un reparto producano conseguenze
+sugli altri reparti dell'azienda.</p>
+
+<h3>Come iniziare</h3>
+
+<ol>
+<li>Aprire Grovox ERP Lab nel browser.</li>
+<li>Individuare il selettore dell'utente aziendale.</li>
+<li>Selezionare Mario Rossi, responsabile Vendite.</li>
+<li>Consultare il cruscotto operativo.</li>
+<li>Esaminare i moduli disponibili nel menu laterale.</li>
+<li>Aprire un modulo autorizzato.</li>
+<li>Consultare i dati oppure registrare una operazione.</li>
+<li>Verificare il risultato nel modulo interessato.</li>
+<li>Cambiare utente per osservare gli effetti negli altri reparti.</li>
+<li>Consultare il database e il registro dei flussi informativi.</li>
+</ol>
+
+<div class="note">
+<strong>Metodo di lavoro consigliato:</strong>
+prima di confermare una operazione, prevedere quale
+risultato dovrebbe produrre. Dopo la conferma,
+confrontare la previsione con i dati del simulatore.
+</div>
+
+<h3>Le tre domande fondamentali</h3>
+
+<ul>
+<li>Quali dati sono necessari per eseguire l'operazione?</li>
+<li>Quali dati vengono modificati?</li>
+<li>Quali altri reparti devono conoscere il risultato?</li>
+</ul>
+
+</section>
+
+<section id="azienda">
+
+<h2>2. L'azienda virtuale Grovox Technologies S.r.l.</h2>
+
+<p>L'azienda produce e commercializza dispositivi
+elettronici e prodotti IoT, Internet of Things.</p>
+
+<h3>Catalogo iniziale</h3>
+
+<table>
+<tr>
+<th>Codice</th><th>Prodotto</th><th>Prezzo</th>
+<th>Costo</th><th>Soglia</th>
+</tr>
+<tr>
+<td>P001</td><td>SmartAir Sensor</td>
+<td>120 EUR</td><td>65 EUR</td><td>30</td>
+</tr>
+<tr>
+<td>P002</td><td>EcoLight Controller</td>
+<td>85 EUR</td><td>42 EUR</td><td>25</td>
+</tr>
+<tr>
+<td>P003</td><td>Grovox IoT Gateway</td>
+<td>250 EUR</td><td>145 EUR</td><td>15</td>
+</tr>
+</table>
+
+<h3>Situazione iniziale del magazzino</h3>
+
+<table>
+<tr>
+<th>Prodotto</th><th>Giacenza</th>
+<th>Riservati</th><th>Disponibili</th>
+</tr>
+<tr><td>P001</td><td>70</td><td>20</td><td>50</td></tr>
+<tr><td>P002</td><td>120</td><td>15</td><td>105</td></tr>
+<tr><td>P003</td><td>45</td><td>5</td><td>40</td></tr>
+<tr><th>Totale</th><th>235</th><th>40</th><th>195</th></tr>
+</table>
+
+<p>La liquidit&agrave; iniziale &egrave; di 78.500 EUR.
+Il valore iniziale delle giacenze &egrave; di 16.115 EUR.</p>
+
+<p>Sono presenti tre clienti, tre fornitori, undici
+dipendenti, due progetti e tre asset aziendali.</p>
+
+<h3>Fornitori</h3>
+
+<table>
+<tr><th>Codice</th><th>Fornitore</th><th>Lead time</th></tr>
+<tr><td>F001</td><td>Electronic Components</td><td>5 giorni</td></tr>
+<tr><td>F002</td><td>Microchip Supply</td><td>7 giorni</td></tr>
+<tr><td>F003</td><td>Industrial Devices</td><td>3 giorni</td></tr>
+</table>
+
+<div class="note">
+Tutti i nominativi, i prodotti e i valori economici
+sono utilizzati in uno scenario didattico simulato.
+</div>
+
+</section>
+
+<section id="architettura">
+
+<h2>3. Come &egrave; stato progettato il prototipo</h2>
+
+<p>Il simulatore &egrave; una applicazione web statica.
+Non richiede un server applicativo o un database remoto.</p>
+
+<h3>Livelli software</h3>
+
+<table>
+<tr><th>Livello</th><th>Responsabilit&agrave;</th></tr>
+<tr>
+<td>Presentazione</td>
+<td>Menu, pagine, moduli di inserimento, tabelle,
+grafici e cruscotti.</td>
+</tr>
+<tr>
+<td>Logica applicativa</td>
+<td>Controllo delle operazioni, calcoli,
+prenotazioni, spedizioni e transazioni.</td>
+</tr>
+<tr>
+<td>Persistenza</td>
+<td>Memorizzazione dei dati nel browser.</td>
+</tr>
+<tr>
+<td>Autorizzazioni</td>
+<td>Controllo simulato delle funzionalit&agrave;
+disponibili per ogni utente.</td>
+</tr>
+<tr>
+<td>Integrazione</td>
+<td>Registrazione dei flussi informativi tra reparti.</td>
+</tr>
+</table>
+
+<h3>Componenti principali</h3>
+
+<table>
+<tr><th>File</th><th>Funzione</th></tr>
+<tr><td>index.html</td><td>Struttura dell'applicazione</td></tr>
+<tr><td>css/main.css</td><td>Presentazione grafica</td></tr>
+<tr><td>js/app.js</td><td>Navigazione e visualizzazione</td></tr>
+<tr><td>js/core/database.js</td><td>Database condiviso</td></tr>
+<tr><td>js/core/auth.js</td><td>Selezione utente</td></tr>
+<tr><td>js/core/permissions.js</td><td>Autorizzazioni</td></tr>
+<tr><td>js/core/events.js</td><td>Flussi informativi</td></tr>
+<tr><td>js/core/erp-engine.js</td><td>Motore delle operazioni ERP</td></tr>
+<tr><td>js/core/erp-ui.js</td><td>Interfacce dei moduli</td></tr>
+<tr><td>js/modules/sales.js</td><td>Ordini clienti</td></tr>
+<tr><td>js/modules/warehouse.js</td><td>Movimentazioni</td></tr>
+<tr><td>js/modules/sfa.js</td><td>Forza vendita</td></tr>
+<tr><td>data/demo-data.js</td><td>Dati iniziali</td></tr>
+</table>
+
+<h3>Principio di integrazione</h3>
+
+<div class="flow">
+<span>Interfaccia</span><b>&rarr;</b>
+<span>Autorizzazioni</span><b>&rarr;</b>
+<span>Motore ERP</span><b>&rarr;</b>
+<span>Database</span><b>&rarr;</b>
+<span>Cruscotti</span>
+</div>
+
+<p>Una operazione valida modifica i dati condivisi.
+I moduli successivi utilizzano tali dati senza
+richiederne una nuova immissione manuale.</p>
+
+</section>
+
+<section id="database">
+
+<h2>4. Database condiviso e persistenza</h2>
+
+<p>Il database rappresenta la memoria operativa
+dell'azienda.</p>
+
+<table>
+<tr><th>Tabella</th><th>Contenuto</th></tr>
+<tr><td>products</td><td>Prodotti, costi e giacenze</td></tr>
+<tr><td>customers</td><td>Clienti</td></tr>
+<tr><td>suppliers</td><td>Fornitori</td></tr>
+<tr><td>employees</td><td>Dipendenti e venditori</td></tr>
+<tr><td>salesOrders</td><td>Ordini clienti</td></tr>
+<tr><td>purchaseOrders</td><td>Ordini fornitori</td></tr>
+<tr><td>productionOrders</td><td>Ordini produzione</td></tr>
+<tr><td>stockMovements</td><td>Carichi e scarichi</td></tr>
+<tr><td>shipments</td><td>Spedizioni</td></tr>
+<tr><td>invoices</td><td>Fatture attive e passive</td></tr>
+<tr><td>payments</td><td>Incassi e pagamenti</td></tr>
+<tr><td>projects</td><td>Progetti aziendali</td></tr>
+<tr><td>assets</td><td>Beni aziendali</td></tr>
+<tr><td>crmActivities</td><td>Contatti clienti</td></tr>
+<tr><td>scmActivities</td><td>Segnalazioni logistiche</td></tr>
+<tr><td>sfaActivities</td><td>Opportunit&agrave; commerciali</td></tr>
+<tr><td>integrationMessages</td><td>Messaggi EAI</td></tr>
+<tr><td>warehouseSnapshots</td><td>Snapshot storici</td></tr>
+<tr><td>events</td><td>Flussi informativi registrati</td></tr>
+</table>
+
+<h3>Come consultare il database</h3>
+
+<ol>
+<li>Aprire il modulo Database.</li>
+<li>Selezionare la tabella desiderata.</li>
+<li>Individuare il record interessato.</li>
+<li>Confrontare i valori prima e dopo una operazione.</li>
+</ol>
+
+<h3>LocalStorage</h3>
+
+<p>I dati vengono memorizzati attraverso il
+LocalStorage del browser. Rimangono normalmente
+disponibili dopo la chiusura e la riapertura del sito.</p>
+
+<p>Due studenti che utilizzano browser o dispositivi
+differenti non condividono automaticamente le
+rispettive transazioni.</p>
+
+<div class="warning">
+Il ripristino del database elimina le operazioni
+simulate e ricrea lo scenario iniziale.
+Non inserire dati personali o riservati reali.
+</div>
+
+</section>
+
+<section id="anthony">
+
+<h2>5. Piramide di Anthony</h2>
+
+<p>La piramide di Anthony rappresenta tre livelli
+organizzativi caratterizzati da differenti
+responsabilit&agrave; e necessit&agrave; informative.</p>
+
+<div class="pyramid">
+
+<div class="strategic">
+<strong>STRATEGICO</strong><br>
+Decisioni di lungo periodo
+</div>
+
+<div class="tactical">
+<strong>TATTICO</strong><br>
+Pianificazione e controllo
+</div>
+
+<div class="operational">
+<strong>OPERATIVO</strong><br>
+Attivit&agrave; e transazioni quotidiane
+</div>
+
+</div>
+
+<h3>Livello operativo</h3>
+
+<p>Registra fatti aziendali concreti: ordini, carichi,
+scarichi, spedizioni, fatture e presenze.</p>
+
+<h3>Livello tattico</h3>
+
+<p>Analizza i risultati operativi, pianifica le risorse,
+controlla i budget e affronta le criticit&agrave;.</p>
+
+<h3>Livello strategico</h3>
+
+<p>Utilizza indicatori aggregati e simulazioni
+economiche per prendere decisioni aziendali.</p>
+
+<div class="note">
+Cambiare utente tra Mario Rossi, Marco Costa ed Elena
+Romano permette di osservare differenti cruscotti
+riferiti allo stesso stato aziendale.
+</div>
+
+</section>
+
+<section id="flussi">
+
+<h2>6. Flussi informativi aziendali</h2>
+
+<h3>Flussi orizzontali</h3>
+
+<p>Collegano reparti che collaborano allo stesso
+processo operativo.</p>
+
+<div class="flow">
+<span>Vendite</span><b>&rarr;</b>
+<span>Magazzino</span><b>&rarr;</b>
+<span>Acquisti</span>
+</div>
+
+<p>Esempio: Vendite registra un ordine e Magazzino
+rileva una carenza di prodotti.</p>
+
+<h3>Flussi ascendenti</h3>
+
+<p>Trasmettono informazioni operative ai livelli
+tattico e strategico.</p>
+
+<div class="flow">
+<span>Magazzino</span><b>&rarr;</b>
+<span>Controllo di gestione</span><b>&rarr;</b>
+<span>Direzione</span>
+</div>
+
+<h3>Flussi discendenti</h3>
+
+<p>Rappresentano obiettivi, direttive e decisioni
+trasmesse dai responsabili ai reparti operativi.</p>
+
+<p>Per esempio, una direzione pu&ograve; decidere
+di aumentare le scorte di sicurezza o modificare
+gli obiettivi commerciali.</p>
+
+<div class="note">
+Il prototipo registra soprattutto eventi orizzontali
+e ascendenti generati dalle transazioni.
+La gestione completa delle direttive discendenti
+rimane un modello concettuale didattico.
+</div>
+
+<h3>Consultazione</h3>
+
+<ol>
+<li>Aprire Registro eventi o Flussi informativi.</li>
+<li>Individuare gli eventi relativi all'ultima operazione.</li>
+<li>Leggere sorgente e destinazione.</li>
+<li>Esaminare il tipo di flusso e il messaggio.</li>
+<li>Seguire il riferimento all'ordine o al movimento.</li>
+</ol>
+
+</section>
+
+<section id="utenti">
+
+<h2>7. Utenti, ruoli e autorizzazioni</h2>
+
+<p>Ogni utente rappresenta un dipendente con
+specifiche responsabilit&agrave; aziendali.</p>
+
+<table>
+<tr><th>Codice</th><th>Utente</th><th>Responsabilit&agrave;</th></tr>
+<tr><td>E001</td><td>Mario Rossi</td><td>Responsabile Vendite</td></tr>
+<tr><td>E002</td><td>Laura Bianchi</td><td>Magazzino e Distribuzione</td></tr>
+<tr><td>E003</td><td>Luca Verdi</td><td>Produzione</td></tr>
+<tr><td>E004</td><td>Anna Ferrari</td><td>Contabilit&agrave;</td></tr>
+<tr><td>E005</td><td>Paolo Moretti</td><td>Acquisti e SCM</td></tr>
+<tr><td>E006</td><td>Marco Costa</td><td>Direzione operativa</td></tr>
+<tr><td>E007</td><td>Elena Romano</td><td>Direzione generale</td></tr>
+<tr><td>E008</td><td>Giulia Ferrero</td><td>Vendite Nord-Ovest</td></tr>
+<tr><td>E009</td><td>Alessandro Conti</td><td>Vendite Nord-Est</td></tr>
+<tr><td>E010</td><td>Sara Ricci</td><td>Vendite Centro</td></tr>
+<tr><td>E011</td><td>Davide Esposito</td><td>Vendite Sud e Isole</td></tr>
+</table>
+
+<h3>Significato delle autorizzazioni</h3>
+
+<ul>
+<li><strong class="permission-G">G - Gestione:</strong>
+consultazione e registrazione delle operazioni.</li>
+
+<li><strong class="permission-L">L - Lettura:</strong>
+consultazione senza modifiche.</li>
+
+<li><strong class="permission-X">X - Accesso negato:</strong>
+modulo non autorizzato.</li>
+</ul>
+
+<h3>Matrice delle autorizzazioni previste</h3>
+
+<p>La colonna Venditori comprende E008, E009,
+E010 ed E011.</p>
+
+<div class="table-wrap">
+<table id="permissionMatrix"></table>
+</div>
+
+<h3>Come cambiare ruolo</h3>
+
+<ol>
+<li>Individuare il selettore degli utenti.</li>
+<li>Selezionare il dipendente responsabile.</li>
+<li>Osservare il nuovo livello organizzativo.</li>
+<li>Consultare le autorizzazioni nel menu.</li>
+<li>Aprire il modulo necessario.</li>
+</ol>
+
+<div class="warning">
+Le autorizzazioni sono simulate lato client.
+Non costituiscono un sistema di autenticazione
+sicuro per una azienda reale.
+
+Anche la separazione delle opportunit&agrave; SFA
+&egrave; una restrizione applicativa didattica,
+non una garanzia di riservatezza dei dati.
+</div>
+
+</section>
+
+<section id="cruscotti">
+
+<h2>8. Cruscotti aziendali e KPI</h2>
+
+<p>Un KPI, Key Performance Indicator, &egrave; un
+indicatore utilizzato per misurare un risultato.</p>
+
+<h3>Cruscotto operativo</h3>
+
+<table>
+<tr><th>Indicatore</th><th>Interpretazione</th></tr>
+<tr><td>Ordini clienti</td><td>Numero degli ordini registrati</td></tr>
+<tr><td>Pezzi ordinati</td><td>Quantit&agrave; complessivamente richieste</td></tr>
+<tr><td>Pezzi spediti</td><td>Quantit&agrave; gi&agrave; spedite</td></tr>
+<tr><td>Pezzi mancanti</td><td>Quantit&agrave; non coperte</td></tr>
+<tr><td>Eventi</td><td>Flussi informativi registrati</td></tr>
+</table>
+
+<h3>Cruscotto tattico</h3>
+
+<table>
+<tr><th>Indicatore</th><th>Interpretazione</th></tr>
+<tr><td>Fabbisogno</td><td>Carenza degli ordini clienti</td></tr>
+<tr><td>Ordini acquisto</td><td>Ordini fornitori registrati</td></tr>
+<tr><td>Ordini produzione</td><td>Ordini produttivi registrati</td></tr>
+<tr><td>Quantit&agrave; evasa</td><td>Percentuale complessivamente spedita</td></tr>
+<tr><td>Budget progetti</td><td>Risorse economiche pianificate</td></tr>
+<tr><td>Costi progetti</td><td>Risorse economiche utilizzate</td></tr>
+</table>
+
+<h3>Cruscotto strategico</h3>
+
+<table>
+<tr><th>Indicatore</th><th>Interpretazione</th></tr>
+<tr><td>Fatturato</td><td>Valore delle fatture attive</td></tr>
+<tr><td>Margine</td><td>Fatturato meno costo del venduto</td></tr>
+<tr><td>Liquidit&agrave;</td><td>Disponibilit&agrave; monetaria</td></tr>
+<tr><td>Crediti</td><td>Importi ancora da incassare</td></tr>
+<tr><td>Debiti</td><td>Importi ancora da pagare</td></tr>
+<tr><td>Valore magazzino</td><td>Valore delle giacenze fisiche al costo</td></tr>
+</table>
+
+<h3>Percentuale di evasione</h3>
+
+<div class="formula">Evasione = Pezzi spediti / Pezzi ordinati x 100</div>
+
+<p>Se un nuovo ordine di 65 pezzi viene spedito
+interamente, considerando anche i 40 pezzi degli
+ordini iniziali non spediti, il cruscotto mostra:</p>
+
+<div class="result">
+65 / 105 x 100 = 61,90% di evasione complessiva.
+
+L'ordine specifico SO004 risulta invece evaso al 100%.
+</div>
+
+</section>
+
+<section id="vendite">
+
+<h2>9. Modulo Vendite</h2>
+
+<p><strong>Responsabili:</strong> Mario Rossi e venditori
+autorizzati.</p>
+
+<p>Il modulo registra gli ordini clienti e prenota
+la merce disponibile.</p>
+
+<h3>Creare un ordine</h3>
+
+<ol>
+<li>Selezionare Mario Rossi oppure un venditore.</li>
+<li>Aprire Vendite.</li>
+<li>Selezionare il cliente.</li>
+<li>Selezionare il prodotto SmartAir Sensor.</li>
+<li>Inserire una quantit&agrave; di 65 pezzi.</li>
+<li>Esaminare l'anteprima dell'ordine.</li>
+<li>Verificare disponibilit&agrave; e carenza.</li>
+<li>Confermare la registrazione.</li>
+<li>Consultare la tabella e il grafico di copertura.</li>
+</ol>
+
+<h3>Risultato previsto</h3>
+
+<div class="formula">Disponibili = 70 - 20 = 50
+Quantita riservata = min(65,50) = 50
+Quantita mancante = 65 - 50 = 15
+Valore ordine = 65 x 120 = 7800 EUR</div>
+
+<table>
+<tr><th>Indicatore</th><th>Prima</th><th>Dopo</th></tr>
+<tr><td>Giacenza fisica</td><td>70</td><td>70</td></tr>
+<tr><td>Riservati complessivi</td><td>20</td><td>70</td></tr>
+<tr><td>Disponibili</td><td>50</td><td>0</td></tr>
+<tr><td>Carenza nuovo ordine</td><td>0</td><td>15</td></tr>
+</table>
+
+<h3>Interpretazione del grafico</h3>
+
+<ul>
+<li>Verde: quantit&agrave; riservata.</li>
+<li>Arancione: quantit&agrave; mancante.</li>
+<li>Blu: quantit&agrave; spedita.</li>
+</ul>
+
+<div class="formula">Copertura = (Riservati + Spediti) / Richiesti x 100</div>
+
+<p>La copertura iniziale del nuovo ordine &egrave;
+50 / 65 x 100 = 76,92%.</p>
+
+<div class="warning">
+Un ordine registrato non &egrave; una fattura.
+Non genera ancora fatturato, incasso o diminuzione
+della giacenza fisica.
+</div>
+
+</section>
+
+<section id="magazzino">
+
+<h2>10. Modulo Magazzino</h2>
+
+<p><strong>Responsabile:</strong> Laura Bianchi.</p>
+
+<h3>Concetti fondamentali</h3>
+
+<ul>
+<li>Giacenza: merce fisicamente presente.</li>
+<li>Riservato: merce destinata a ordini clienti.</li>
+<li>Disponibile: merce non ancora impegnata.</li>
+<li>Fabbisogno: quantit&agrave; cliente ancora mancante.</li>
+<li>Sottoscorta: disponibilit&agrave; inferiore alla soglia.</li>
+</ul>
+
+<h3>Registrare un carico manuale</h3>
+
+<ol>
+<li>Selezionare Laura Bianchi.</li>
+<li>Aprire Magazzino.</li>
+<li>Selezionare il prodotto.</li>
+<li>Selezionare CARICO.</li>
+<li>Inserire la quantit&agrave;.</li>
+<li>Inserire la causale.</li>
+<li>Controllare l'anteprima.</li>
+<li>Confermare la movimentazione.</li>
+<li>Consultare il registro storico.</li>
+</ol>
+
+<h3>Assegnazione FIFO</h3>
+
+<p>FIFO significa First In First Out. Nel simulatore
+la merce disponibile dopo un carico viene assegnata
+agli ordini in attesa secondo il loro ordine di
+inserimento.</p>
+
+<p>Se l'ordine SO004 richiede ancora 15 pezzi,
+un carico di 5 pezzi riduce la carenza a 10 pezzi.</p>
+
+<h3>Registrare uno scarico manuale</h3>
+
+<ol>
+<li>Selezionare il prodotto.</li>
+<li>Selezionare SCARICO.</li>
+<li>Inserire una quantit&agrave; non superiore alla disponibilit&agrave; libera.</li>
+<li>Specificare la causale.</li>
+<li>Confermare.</li>
+</ol>
+
+<div class="warning">
+Lo scarico manuale non pu&ograve; utilizzare
+merce riservata agli ordini clienti.
+Per spedire merce riservata utilizzare Distribuzione.
+</div>
+
+<h3>Ricezione da fornitori</h3>
+
+<p>Utilizzare il pannello Ricezione ordini fornitori,
+selezionare l'ordine e registrare la quantit&agrave;
+effettivamente consegnata.</p>
+
+<p>Non registrare anche un carico manuale per la
+stessa consegna: si produrrebbe una duplicazione
+della merce.</p>
+
+</section>
+
+<section id="acquisti">
+
+<h2>11. Modulo Acquisti</h2>
+
+<p><strong>Responsabile:</strong> Paolo Moretti.</p>
+
+<p>Il modulo pianifica gli approvvigionamenti e
+registra gli ordini ai fornitori.</p>
+
+<h3>Calcolo del fabbisogno netto</h3>
+
+<div class="formula">F = max(0, M + S - D - A - P)
+
+M = Quantita mancanti per ordini clienti
+S = Soglia di riordino
+D = Disponibilita libera
+A = Quantita ancora in arrivo da acquisti
+P = Quantita ancora in produzione</div>
+
+<p>La formula considera anche gli ordini di acquisto
+e produzione gi&agrave; pianificati, evitando di
+proporre nuovamente quantit&agrave; gi&agrave; coperte.</p>
+
+<h3>Creare un ordine fornitore</h3>
+
+<ol>
+<li>Selezionare Paolo Moretti.</li>
+<li>Aprire Acquisti.</li>
+<li>Consultare la tabella dei fabbisogni.</li>
+<li>Selezionare Electronic Components.</li>
+<li>Selezionare SmartAir Sensor.</li>
+<li>Inserire 45 pezzi nello scenario SO004.</li>
+<li>Registrare l'ordine.</li>
+<li>Verificare PO001 nella tabella degli ordini.</li>
+</ol>
+
+<div class="result">
+15 pezzi mancanti + 30 di scorta = 45 pezzi.<br>
+Valore acquisto = 45 x 65 = 2.925 EUR.<br>
+Fabbisogno netto dopo emissione = 0.
+</div>
+
+<h3>Consegne parziali</h3>
+
+<p>Passare a Laura Bianchi e registrare in Magazzino
+una prima ricezione di 15 pezzi e una seconda
+ricezione di 30 pezzi.</p>
+
+<p>Lo stato passa da Ordinato a Parzialmente ricevuto
+e infine a Ricevuto.</p>
+
+<p>Il residuo di consegna non deve essere confuso con
+il fabbisogno netto: un ordine aperto pu&ograve;
+azzerare il fabbisogno senza avere ancora consegnato
+alcuna merce.</p>
+
+</section>
+
+<section id="produzione">
+
+<h2>12. Modulo Produzione</h2>
+
+<p><strong>Responsabile:</strong> Luca Verdi.</p>
+
+<p>La produzione rappresenta una modalit&agrave;
+alternativa agli acquisti per coprire i fabbisogni.</p>
+
+<h3>Pianificare un ordine</h3>
+
+<ol>
+<li>Selezionare Luca Verdi.</li>
+<li>Aprire Produzione.</li>
+<li>Consultare i fabbisogni dei prodotti.</li>
+<li>Selezionare SmartAir Sensor.</li>
+<li>Inserire 15 pezzi.</li>
+<li>Registrare l'ordine di produzione.</li>
+<li>Verificare il codice PRD001.</li>
+</ol>
+
+<h3>Registrare l'avanzamento</h3>
+
+<ol>
+<li>Individuare il modulo Registrazione prodotti finiti.</li>
+<li>Selezionare PRD001.</li>
+<li>Registrare 5 pezzi completati.</li>
+<li>Verificare lo stato In lavorazione.</li>
+<li>Registrare altri 10 pezzi.</li>
+<li>Verificare lo stato Completato.</li>
+</ol>
+
+<div class="result">
+Costo previsto = 15 x 65 = 975 EUR.<br>
+Quantit&agrave; completata = 15 pezzi.<br>
+Carico automatico di magazzino = 15 pezzi.
+</div>
+
+<p>Le quantit&agrave; completate sono caricate
+automaticamente e assegnate agli ordini clienti
+in attesa.</p>
+
+<div class="warning">
+Il prototipo non gestisce distinte base, consumo
+delle materie prime, tempi macchina o MRP completo.
+</div>
+
+</section>
+
+<section id="distribuzione">
+
+<h2>13. Modulo Distribuzione</h2>
+
+<p><strong>Responsabile:</strong> Laura Bianchi.</p>
+
+<p>La distribuzione registra la spedizione
+della merce precedentemente riservata.</p>
+
+<h3>Registrare una spedizione</h3>
+
+<ol>
+<li>Selezionare Laura Bianchi.</li>
+<li>Aprire Distribuzione.</li>
+<li>Selezionare un ordine cliente con merce riservata.</li>
+<li>Inserire la quantit&agrave; da spedire.</li>
+<li>Confermare l'operazione.</li>
+<li>Consultare il registro spedizioni.</li>
+<li>Verificare le nuove giacenze in Magazzino.</li>
+<li>Controllare lo stato dell'ordine in Vendite.</li>
+</ol>
+
+<h3>Effetti della spedizione</h3>
+
+<div class="formula">Nuova giacenza = Giacenza precedente - Spediti
+
+Nuovi riservati = Riservati precedenti - Spediti
+
+Disponibilita libera = Giacenza - Riservati</div>
+
+<p>La spedizione riduce contemporaneamente la
+giacenza e la quantit&agrave; riservata.</p>
+
+<p>Per questo motivo la disponibilit&agrave;
+libera normalmente non cambia durante la
+spedizione di merce gi&agrave; prenotata.</p>
+
+<div class="warning">
+La spedizione non genera automaticamente
+l'incasso. La fattura deve essere registrata
+nel modulo Contabilit&agrave;.
+</div>
+
+</section>
+
+<section id="contabilita">
+
+<h2>14. Modulo Contabilit&agrave;</h2>
+
+<p><strong>Responsabile:</strong> Anna Ferrari.</p>
+
+<p>Gestisce il ciclo attivo, il ciclo passivo
+e le variazioni di liquidit&agrave;.</p>
+
+<h3>Fattura attiva</h3>
+
+<ol>
+<li>Selezionare Anna Ferrari.</li>
+<li>Aprire Contabilit&agrave;.</li>
+<li>Selezionare una spedizione non ancora fatturata.</li>
+<li>Registrare la fattura cliente.</li>
+<li>Verificare il fatturato e i crediti.</li>
+</ol>
+
+<p>Una fattura attiva da 7.800 EUR aumenta il
+fatturato e i crediti di 7.800 EUR.
+La liquidit&agrave; rimane invariata.</p>
+
+<h3>Incasso cliente</h3>
+
+<ol>
+<li>Selezionare la fattura attiva aperta.</li>
+<li>Inserire l'importo ricevuto.</li>
+<li>Registrare l'incasso.</li>
+<li>Verificare la diminuzione del credito.</li>
+<li>Verificare l'aumento della liquidit&agrave;.</li>
+</ol>
+
+<h3>Fattura passiva</h3>
+
+<ol>
+<li>Selezionare un ordine fornitore ricevuto,
+interamente o parzialmente.</li>
+<li>Registrare la fattura passiva.</li>
+<li>Consultare i debiti verso fornitori.</li>
+</ol>
+
+<h3>Pagamento fornitore</h3>
+
+<ol>
+<li>Selezionare la fattura passiva aperta.</li>
+<li>Inserire l'importo da pagare.</li>
+<li>Confermare il pagamento.</li>
+<li>Verificare la riduzione del debito e della liquidit&agrave;.</li>
+</ol>
+
+<table>
+<tr><th>Operazione</th><th>Crediti</th><th>Debiti</th><th>Liquidit&agrave;</th></tr>
+<tr><td>Fattura attiva</td><td>Aumentano</td><td>-</td><td>Invariata</td></tr>
+<tr><td>Incasso</td><td>Diminuiscono</td><td>-</td><td>Aumenta</td></tr>
+<tr><td>Fattura passiva</td><td>-</td><td>Aumentano</td><td>Invariata</td></tr>
+<tr><td>Pagamento</td><td>-</td><td>Diminuiscono</td><td>Diminuisce</td></tr>
+</table>
+
+<div class="note">
+Sono possibili incassi e pagamenti parziali.
+Non si possono saldare importi superiori al residuo
+della fattura.
+</div>
+
+</section>
+
+<section id="controllo">
+
+<h2>15. Controllo di gestione</h2>
+
+<p><strong>Responsabile:</strong> Marco Costa.</p>
+
+<p>Il controllo di gestione analizza i risultati
+dell'azienda attraverso gli indicatori economici.</p>
+
+<h3>Procedura</h3>
+
+<ol>
+<li>Completare un ciclo di vendita.</li>
+<li>Selezionare Marco Costa.</li>
+<li>Aprire Controllo di gestione.</li>
+<li>Consultare ricavi e costo del venduto.</li>
+<li>Analizzare margine e percentuale di margine.</li>
+<li>Consultare budget e costi dei progetti.</li>
+<li>Confrontare i risultati con le analisi OLAP.</li>
+</ol>
+
+<div class="formula">Ricavi = 65 x 120 = 7800 EUR
+
+Costo del venduto = 65 x 65 = 4225 EUR
+
+Margine lordo = 7800 - 4225 = 3575 EUR
+
+Margine percentuale = 3575 / 7800 x 100
+                    = 45,83%</div>
+
+<div class="warning">
+Il margine lordo non coincide con l'utile netto
+aziendale. Non comprende tutti i costi generali,
+le imposte e gli altri oneri.
+</div>
+
+</section>
+
+<section id="personale">
+
+<h2>16. Modulo Personale</h2>
+
+<p><strong>Responsabile gestionale:</strong> Marco Costa.</p>
+
+<h3>Registrare una presenza</h3>
+
+<ol>
+<li>Accedere come Marco Costa.</li>
+<li>Aprire Personale.</li>
+<li>Selezionare un dipendente.</li>
+<li>Selezionare Presente, Assente oppure Ferie.</li>
+<li>Inserire le ore giornaliere coerenti con lo stato.</li>
+<li>Confermare.</li>
+<li>Consultare l'anagrafica aggiornata.</li>
+</ol>
+
+<p>Il modulo memorizza lo stato corrente e le ore
+dichiarate. Non realizza un sistema completo
+di rilevazione delle presenze o delle buste paga.</p>
+
+</section>
+
+<section id="progetti">
+
+<h2>17. Modulo Progetti</h2>
+
+<p>Consente di osservare il rapporto tra budget,
+costi sostenuti e avanzamento dei progetti.</p>
+
+<h3>Aggiornare un progetto</h3>
+
+<ol>
+<li>Selezionare Marco Costa.</li>
+<li>Aprire Progetti.</li>
+<li>Selezionare PR001 - SmartAir 2.0.</li>
+<li>Impostare l'avanzamento al 75%.</li>
+<li>Registrare un costo aggiuntivo di 1.000 EUR.</li>
+<li>Confermare.</li>
+<li>Consultare budget, consuntivo e residuo.</li>
+</ol>
+
+<div class="formula">Budget = 25000 EUR
+Costo precedente = 15000 EUR
+Costo aggiornato = 16000 EUR
+Budget residuo = 25000 - 16000 = 9000 EUR</div>
+
+<div class="note">
+L'avanzamento fisico e la percentuale di budget
+utilizzato sono indicatori differenti.
+Il simulatore non calcola automaticamente
+WBS, Gantt, PERT o Earned Value.
+</div>
+
+</section>
+
+<section id="asset">
+
+<h2>18. Modulo Asset aziendali</h2>
+
+<p>Un asset rappresenta un bene o una risorsa
+utilizzata dall'azienda, per esempio una linea
+di assemblaggio o un server.</p>
+
+<h3>Registrare una manutenzione</h3>
+
+<ol>
+<li>Selezionare Marco Costa.</li>
+<li>Aprire Asset aziendali.</li>
+<li>Selezionare A001.</li>
+<li>Impostare lo stato Manutenzione.</li>
+<li>Inserire 500 EUR di costo.</li>
+<li>Confermare.</li>
+<li>Consultare lo stato e il costo registrato.</li>
+</ol>
+
+<p>Il costo di manutenzione viene memorizzato
+nell'asset. Non determina automaticamente un
+pagamento contabile.</p>
+
+</section>
+
+<section id="crm">
+
+<h2>19. CRM - Customer Relationship Management</h2>
+
+<p>Gestione delle relazioni con i clienti.</p>
+
+<h3>Finalit&agrave;</h3>
+
+<p>Il CRM conserva le informazioni sui contatti
+commerciali e sulle relazioni con i clienti.</p>
+
+<h3>Registrare un contatto</h3>
+
+<ol>
+<li>Selezionare Mario Rossi o un venditore.</li>
+<li>Aprire CRM.</li>
+<li>Selezionare un cliente.</li>
+<li>Inserire il tipo di contatto, per esempio Telefonata.</li>
+<li>Descrivere le esigenze del cliente.</li>
+<li>Registrare l'interazione.</li>
+<li>Consultare lo storico.</li>
+</ol>
+
+<p>Se dal contatto emerge una possibile vendita,
+aprire SFA e registrare manualmente una opportunit&agrave;
+per lo stesso cliente.</p>
+
+<div class="note">
+CRM: conoscenza e relazione con il cliente.<br>
+SFA: gestione della trattativa commerciale.<br>
+Vendite ERP: registrazione dell'ordine acquisito.
+</div>
+
+</section>
+
+<section id="scm">
+
+<h2>20. SCM - Supply Chain Management</h2>
+
+<p>Gestione della catena di approvvigionamento.</p>
+
+<h3>Procedura</h3>
+
+<ol>
+<li>Selezionare Paolo Moretti.</li>
+<li>Aprire SCM.</li>
+<li>Consultare disponibilit&agrave; e fabbisogni.</li>
+<li>Verificare gli ordini fornitori.</li>
+<li>Verificare gli ordini di produzione.</li>
+<li>Selezionare un fornitore.</li>
+<li>Registrare una segnalazione, per esempio Ritardo consegna.</li>
+<li>Consultare le segnalazioni e il registro eventi.</li>
+</ol>
+
+<p>Lo SCM mostra come acquisti, magazzino e
+produzione contribuiscano alla disponibilit&agrave;
+dei prodotti.</p>
+
+<p>Una segnalazione logistica non modifica
+automaticamente le quantit&agrave; ordinate o
+le date di consegna.</p>
+
+</section>
+
+<section id="sfa">
+
+<h2>21. SFA - Sales Force Automation</h2>
+
+<p>Automazione della forza vendita e gestione
+delle opportunit&agrave; commerciali.</p>
+
+<h3>Organizzazione della rete commerciale</h3>
+
+<table>
+<tr><th>Venditore</th><th>Zona</th><th>Obiettivo mensile</th></tr>
+<tr><td>Giulia Ferrero</td><td>Nord-Ovest</td><td>30000 EUR</td></tr>
+<tr><td>Alessandro Conti</td><td>Nord-Est</td><td>25000 EUR</td></tr>
+<tr><td>Sara Ricci</td><td>Centro</td><td>22000 EUR</td></tr>
+<tr><td>Davide Esposito</td><td>Sud e Isole</td><td>23000 EUR</td></tr>
+</table>
+
+<p>Mario Rossi coordina la rete commerciale.
+Ogni venditore visualizza nel modulo SFA
+le proprie opportunit&agrave;.</p>
+
+<h3>Creare una opportunit&agrave;</h3>
+
+<ol>
+<li>Selezionare Giulia Ferrero.</li>
+<li>Aprire SFA dal menu oppure dal collegamento in Vendite.</li>
+<li>Selezionare il venditore autorizzato.</li>
+<li>Selezionare Tech Solutions.</li>
+<li>Selezionare SmartAir Sensor.</li>
+<li>Inserire 100 pezzi.</li>
+<li>Inserire una descrizione.</li>
+<li>Registrare l'opportunit&agrave;.</li>
+</ol>
+
+<h3>Pipeline commerciale</h3>
+
+<table>
+<tr><th>Stato</th><th>Probabilit&agrave;</th><th>Significato</th></tr>
+<tr><td>Contatto</td><td>20%</td><td>Interesse iniziale</td></tr>
+<tr><td>Trattativa</td><td>50%</td><td>Negoziazione in corso</td></tr>
+<tr><td>Offerta</td><td>75%</td><td>Proposta commerciale</td></tr>
+<tr><td>Acquisita</td><td>100%</td><td>Offerta convertita in ordine</td></tr>
+<tr><td>Persa</td><td>0%</td><td>Trattativa conclusa negativamente</td></tr>
+</table>
+
+<h3>Aggiornare la trattativa</h3>
+
+<ol>
+<li>Aprire Aggiornamento trattativa.</li>
+<li>Selezionare l'opportunit&agrave;.</li>
+<li>Impostare Trattativa e confermare.</li>
+<li>Osservare il nuovo valore ponderato.</li>
+<li>Impostare Offerta quando appropriato.</li>
+</ol>
+
+<div class="formula">Valore opportunita = 100 x 120 = 12000 EUR
+
+Contatto: 12000 x 0,20 = 2400 EUR
+Trattativa: 12000 x 0,50 = 6000 EUR
+Offerta: 12000 x 0,75 = 9000 EUR</div>
+
+<h3>Convertire l'offerta in ordine</h3>
+
+<ol>
+<li>Selezionare una opportunit&agrave; nello stato Offerta.</li>
+<li>Aprire Conversione offerta in ordine cliente.</li>
+<li>Confermare la conversione.</li>
+<li>Verificare lo stato Acquisita.</li>
+<li>Aprire Vendite e individuare il nuovo ordine.</li>
+<li>Consultare Magazzino per verificare la copertura.</li>
+</ol>
+
+<h3>Interpretare il cruscotto SFA</h3>
+
+<ul>
+<li>Pipeline: valore complessivo delle opportunit&agrave; aperte.</li>
+<li>Previsione: somma dei valori ponderati delle opportunit&agrave; aperte.</li>
+<li>Ordini acquisiti: valore delle opportunit&agrave; convertite.</li>
+<li>Tasso di conversione: trattative vinte rispetto alle concluse.</li>
+<li>Performance mensile: valore degli ordini attribuiti al venditore rispetto al suo obiettivo.</li>
+</ul>
+
+<div class="formula">Raggiungimento obiettivo =
+12000 / 30000 x 100 = 40%</div>
+
+<div class="warning">
+Una previsione non &egrave; un ricavo certo.
+Le probabilit&agrave; sono convenzioni didattiche.
+La somma degli obiettivi individuali &egrave; distinta
+dall'obiettivo aziendale di fatturato iniziale.
+</div>
+
+</section>
+
+<section id="eai">
+
+<h2>22. EAI - Enterprise Application Integration</h2>
+
+<p>Integrazione delle applicazioni aziendali.</p>
+
+<h3>Simulare un messaggio</h3>
+
+<ol>
+<li>Selezionare Marco Costa.</li>
+<li>Aprire EAI.</li>
+<li>Inserire CRM come sistema sorgente.</li>
+<li>Inserire ERP come sistema destinazione.</li>
+<li>Inserire il contenuto del messaggio.</li>
+<li>Registrare l'operazione.</li>
+<li>Consultare il registro dei messaggi.</li>
+</ol>
+
+<p>Esempio: il CRM comunica al sistema ERP
+una richiesta di aggiornamento dell'anagrafica cliente.</p>
+
+<div class="note">
+Il messaggio EAI viene registrato per finalit&agrave;
+didattiche. Non viene trasmesso a un servizio
+esterno e non modifica automaticamente l'anagrafica.
+</div>
+
+</section>
+
+<section id="dw">
+
+<h2>23. DW - Data Warehouse</h2>
+
+<p>Un Data Warehouse &egrave; un archivio di dati
+destinato all'analisi e al supporto decisionale.</p>
+
+<h3>Acquisire uno snapshot</h3>
+
+<ol>
+<li>Selezionare Marco Costa.</li>
+<li>Aprire Data Warehouse.</li>
+<li>Registrare uno snapshot degli indicatori.</li>
+<li>Completare nuove operazioni aziendali.</li>
+<li>Registrare un secondo snapshot.</li>
+<li>Confrontare i dati memorizzati.</li>
+</ol>
+
+<p>Uno snapshot rappresenta la situazione aziendale
+al momento della sua acquisizione.</p>
+
+<div class="result">
+Esempio: uno snapshot precedente alla fatturazione
+registra un fatturato di 0 EUR.
+Uno successivo alla fattura da 7.800 EUR registra
+un fatturato di 7.800 EUR.
+</div>
+
+<p>Gli snapshot precedenti rimangono storici e
+non devono essere interpretati come valori correnti.</p>
+
+</section>
+
+<section id="olap">
+
+<h2>24. OLAP - Online Analytical Processing</h2>
+
+<p>Elaborazione analitica multidimensionale dei dati.</p>
+
+<h3>Procedura</h3>
+
+<ol>
+<li>Registrare una o pi&ugrave; spedizioni.</li>
+<li>Accedere come Marco Costa oppure Elena Romano.</li>
+<li>Aprire OLAP.</li>
+<li>Consultare l'analisi per prodotto.</li>
+<li>Consultare l'analisi per cliente.</li>
+<li>Confrontare quantit&agrave;, ricavi, costi e margini.</li>
+</ol>
+
+<p>Una dimensione indica il criterio secondo cui
+i dati vengono raggruppati.</p>
+
+<table>
+<tr><th>Dimensione</th><th>Esempio</th></tr>
+<tr><td>Prodotto</td><td>Tutte le spedizioni SmartAir Sensor</td></tr>
+<tr><td>Cliente</td><td>Tutte le spedizioni Tech Solutions</td></tr>
+</table>
+
+<div class="warning">
+L'OLAP del prototipo aggrega le spedizioni correnti,
+non le fatture o gli snapshot storici.
+
+Il valore delle spedizioni pu&ograve; quindi essere
+diverso dal fatturato contabile, se alcune spedizioni
+non sono ancora fatturate.
+</div>
+
+</section>
+
+<section id="dss">
+
+<h2>25. DSS - Decision Support System</h2>
+
+<p>Sistema di supporto alle decisioni.</p>
+
+<p>Il modulo DSS permette di simulare scenari
+economici senza modificare le transazioni aziendali.</p>
+
+<h3>Calcolare il BEP</h3>
+
+<p>BEP significa Break Even Point, punto di pareggio.</p>
+
+<ol>
+<li>Selezionare Elena Romano.</li>
+<li>Aprire DSS.</li>
+<li>Selezionare SmartAir Sensor.</li>
+<li>Inserire costi fissi pari a 5000 EUR.</li>
+<li>Inserire una quantit&agrave; prevista di 150 pezzi.</li>
+<li>Premere Calcola scenario.</li>
+<li>Interpretare il punto di pareggio.</li>
+<li>Confrontare il risultato con altre quantit&agrave;.</li>
+</ol>
+
+<div class="formula">Prezzo unitario = 120 EUR
+Costo variabile unitario = 65 EUR
+Costi fissi = 5000 EUR
+
+Margine unitario = 120 - 65 = 55 EUR
+
+BEP teorico = 5000 / 55 = 90,91
+
+Quantita minima intera = 91 pezzi</div>
+
+<h3>Risultato economico previsto</h3>
+
+<div class="formula">Ricavi = 150 x 120 = 18000 EUR
+
+Costi totali = 5000 + 150 x 65
+             = 14750 EUR
+
+Risultato = 18000 - 14750
+          = 3250 EUR</div>
+
+<p>Con 150 pezzi venduti lo scenario prevede
+un risultato positivo di 3.250 EUR.</p>
+
+<div class="note">
+Il calcolo presuppone che tutti i pezzi considerati
+vengano venduti al prezzo indicato. Non rappresenta
+un ordine, una fattura o un incasso effettivo.
+</div>
+
+</section>
+
+<section id="ciclo-attivo">
+
+<h2>26. Laboratorio guidato - Ciclo attivo</h2>
+
+<p>Questo scenario rappresenta un processo
+aziendale integrato completo.</p>
+
+<div class="flow">
+<span>Vendite</span><b>&rarr;</b>
+<span>Acquisti</span><b>&rarr;</b>
+<span>Magazzino</span><b>&rarr;</b>
+<span>Distribuzione</span><b>&rarr;</b>
+<span>Contabilit&agrave;</span>
+</div>
+
+<h3>Preparazione</h3>
+
+<p>Ripristinare il database soltanto se non occorre
+conservare le operazioni precedenti.</p>
+
+<table>
+<tr><th>Passo</th><th>Utente e operazione</th><th>Risultato atteso</th></tr>
+<tr>
+<td>1</td>
+<td>Mario: ordine cliente C001, P001, 65 pezzi</td>
+<td>SO004, 50 riservati, 15 mancanti</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Paolo: acquisto F001, P001, 45 pezzi</td>
+<td>PO001, valore 2925 EUR</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Laura: ricezione PO001 di 15 pezzi</td>
+<td>Giacenza 85, SO004 coperto al 100%</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Laura: ricezione residua di 30 pezzi</td>
+<td>Giacenza 115, disponibilit&agrave; 30</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Laura: spedizione SO004, 65 pezzi</td>
+<td>SH001, giacenza 50, riservati 20</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Anna: fattura relativa a SH001</td>
+<td>INV001, credito 7800 EUR</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Anna: incasso INV001 di 7800 EUR</td>
+<td>Liquidit&agrave; 86300 EUR</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Marco: Controllo di gestione</td>
+<td>Margine lordo 3575 EUR</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Elena: cruscotto strategico</td>
+<td>Fatturato 7800 EUR, crediti 0</td>
+</tr>
+</table>
+
+<h3>Verifica finale</h3>
+
+<table>
+<tr><th>Indicatore</th><th>Valore</th></tr>
+<tr><td>Fatturato</td><td>7800 EUR</td></tr>
+<tr><td>Costo del venduto</td><td>4225 EUR</td></tr>
+<tr><td>Margine lordo</td><td>3575 EUR</td></tr>
+<tr><td>Margine percentuale</td><td>45,83%</td></tr>
+<tr><td>Crediti residui</td><td>0 EUR</td></tr>
+<tr><td>Liquidit&agrave;</td><td>86300 EUR</td></tr>
+</table>
+
+<p>Il fornitore non &egrave; ancora stato pagato.
+Proseguire con il ciclo passivo senza ripristinare
+il database.</p>
+
+</section>
+
+<section id="ciclo-passivo">
+
+<h2>27. Laboratorio guidato - Ciclo passivo</h2>
+
+<p>Proseguire dallo scenario precedente.</p>
+
+<div class="flow">
+<span>Ordine fornitore</span><b>&rarr;</b>
+<span>Ricezione</span><b>&rarr;</b>
+<span>Fattura passiva</span><b>&rarr;</b>
+<span>Pagamento</span>
+</div>
+
+<ol>
+<li>Accedere come Anna Ferrari.</li>
+<li>Aprire Contabilit&agrave;.</li>
+<li>Registrare la fattura passiva per PO001.</li>
+<li>Verificare un debito di 2925 EUR.</li>
+<li>Selezionare la fattura passiva INV002.</li>
+<li>Registrare il pagamento di 2925 EUR.</li>
+<li>Verificare che il debito residuo sia zero.</li>
+</ol>
+
+<div class="formula">Liquidita finale =
+78500 + 7800 - 2925 = 83375 EUR</div>
+
+<h3>Perch&eacute; variazione monetaria e margine
+sono differenti?</h3>
+
+<p>Il margine lordo considera il costo di tutti
+i 65 prodotti venduti, mentre il pagamento al
+fornitore riguarda i 45 prodotti acquistati
+durante questo scenario.</p>
+
+<p>Parte della merce venduta era gi&agrave; presente
+nel magazzino iniziale.</p>
+
+<div class="result">
+Variazione liquidit&agrave;: +4875 EUR.<br>
+Margine lordo: +3575 EUR.<br>
+Differenza: 1300 EUR.
+
+Non si tratta di un errore: liquidit&agrave;
+e risultato economico misurano fenomeni differenti.
+</div>
+
+</section>
+
+<section id="scenario-produzione">
+
+<h2>28. Laboratorio guidato - Produzione</h2>
+
+<p>Ripristinare il database per iniziare
+uno scenario indipendente.</p>
+
+<ol>
+<li>Mario: creare un ordine P001 di 65 pezzi.</li>
+<li>Luca: pianificare una produzione di 15 pezzi.</li>
+<li>Consultare il fabbisogno netto: 30 pezzi.</li>
+<li>Luca: completare 5 pezzi.</li>
+<li>Mario: verificare la carenza residua di 10 pezzi.</li>
+<li>Luca: completare altri 10 pezzi.</li>
+<li>Laura: consultare le giacenze aggiornate.</li>
+<li>Mario: verificare la copertura al 100%.</li>
+</ol>
+
+<div class="result">
+Giacenza SmartAir: 85.<br>
+Riservati complessivi: 85.<br>
+Disponibilit&agrave;: 0.<br>
+Carenza cliente: 0.<br>
+Fabbisogno per raggiungere la soglia: 30.
+</div>
+
+<p>La produzione ha soddisfatto l'ordine cliente,
+ma non ha ancora ripristinato la scorta minima.</p>
+
+</section>
+
+<section id="scenario-sfa">
+
+<h2>29. Laboratorio guidato - Forza vendita</h2>
+
+<p>Ripristinare il database per questo scenario
+indipendente.</p>
+
+<ol>
+<li>Giulia: registrare un contatto CRM con C001.</li>
+<li>Giulia: creare una opportunit&agrave; per 100 P001.</li>
+<li>Verificare un valore di 12000 EUR.</li>
+<li>Verificare una previsione iniziale di 2400 EUR.</li>
+<li>Impostare Trattativa: previsione 6000 EUR.</li>
+<li>Impostare Offerta: previsione 9000 EUR.</li>
+<li>Convertire l'offerta in ordine.</li>
+<li>Verificare lo stato Acquisita.</li>
+<li>Aprire Vendite e consultare SO004.</li>
+<li>Verificare la performance individuale.</li>
+<li>Accedere come Alessandro e confrontare le opportunit&agrave; visibili.</li>
+<li>Accedere come Mario e consultare la rete commerciale.</li>
+</ol>
+
+<div class="result">
+Ordine acquisito: 12000 EUR.<br>
+Quantit&agrave; riservata: 50.<br>
+Quantit&agrave; mancante: 50.<br>
+Fabbisogno netto: 80.<br>
+Obiettivo di Giulia raggiunto: 40%.
+</div>
+
+<p>Dopo la conversione l'opportunit&agrave;
+non appartiene pi&ugrave; alla pipeline aperta.
+Il valore acquisito &egrave; rappresentato
+separatamente.</p>
+
+</section>
+
+<section id="scenario-bi">
+
+<h2>30. Laboratorio guidato - Business Intelligence</h2>
+
+<p>Utilizzare lo scenario del ciclo attivo e passivo.</p>
+
+<ol>
+<li>Accedere come Marco Costa.</li>
+<li>Acquisire uno snapshot Data Warehouse.</li>
+<li>Consultare l'analisi OLAP per prodotto.</li>
+<li>Consultare l'analisi OLAP per cliente.</li>
+<li>Confrontare i risultati con Controllo di gestione.</li>
+<li>Accedere come Elena Romano.</li>
+<li>Consultare il cruscotto strategico.</li>
+<li>Aprire DSS.</li>
+<li>Calcolare il BEP con costi fissi di 5000 EUR.</li>
+<li>Confrontare gli scenari di 50, 91 e 150 pezzi.</li>
+</ol>
+
+<table>
+<tr><th>Quantit&agrave;</th><th>Ricavi</th><th>Costi totali</th><th>Risultato</th></tr>
+<tr><td>50</td><td>6000</td><td>8250</td><td>-2250 EUR</td></tr>
+<tr><td>91</td><td>10920</td><td>10915</td><td>+5 EUR</td></tr>
+<tr><td>150</td><td>18000</td><td>14750</td><td>+3250 EUR</td></tr>
+</table>
+
+<p>Il DSS permette di confrontare le alternative
+prima di prendere una decisione.</p>
+
+</section>
+
+<section id="scenario-organizzazione">
+
+<h2>31. Laboratorio guidato - Risorse aziendali</h2>
+
+<ol>
+<li>Accedere come Marco Costa.</li>
+<li>Registrare una presenza di 8 ore per E001.</li>
+<li>Aggiornare PR001 al 75% di avanzamento.</li>
+<li>Registrare 1000 EUR di costo aggiuntivo.</li>
+<li>Registrare una manutenzione da 500 EUR per A001.</li>
+<li>Consultare Controllo di gestione.</li>
+<li>Consultare i flussi informativi generati.</li>
+</ol>
+
+<div class="result">
+Costo aggiornato PR001: 16000 EUR.<br>
+Budget residuo PR001: 9000 EUR.<br>
+Costo complessivo dei progetti: 23200 EUR.<br>
+Costo di manutenzione A001: 500 EUR.
+</div>
+
+<p>Il costo di manutenzione e il costo dei progetti
+sono registrati separatamente. La liquidit&agrave;
+non viene modificata automaticamente.</p>
+
+</section>
+
+<section id="formule">
+
+<h2>32. Formulario degli indicatori</h2>
+
+<h3>Magazzino</h3>
+
+<div class="formula">Disponibilita = Giacenza - Riservati
+
+Carenza ordine =
+max(0, Richiesti - Riservati - Spediti)
+
+Valore magazzino =
+Somma(Giacenza prodotto x Costo unitario)</div>
+
+<h3>Approvvigionamento</h3>
+
+<div class="formula">Fabbisogno netto =
+max(0, Carenza + Soglia - Disponibili
+       - Acquisti residui - Produzione residua)
+
+Residuo fornitore = Ordinati - Ricevuti</div>
+
+<h3>Vendite e distribuzione</h3>
+
+<div class="formula">Valore ordine = Quantita x Prezzo unitario
+
+Copertura ordine =
+(Riservati + Spediti) / Richiesti x 100
+
+Evasione complessiva =
+Totale spediti / Totale richiesti x 100</div>
+
+<h3>Contabilit&agrave;</h3>
+
+<div class="formula">Crediti = Fatture attive - Incassi
+
+Debiti = Fatture passive - Pagamenti
+
+Liquidita =
+Liquidita iniziale + Incassi - Pagamenti
+
+Margine lordo = Ricavi - Costo del venduto
+
+Margine percentuale =
+Margine lordo / Ricavi x 100</div>
+
+<h3>Forza vendita</h3>
+
+<div class="formula">Pipeline =
+Somma dei valori delle opportunita aperte
+
+Previsione ponderata =
+Somma(Valore opportunita x Probabilita)
+
+Raggiungimento obiettivo =
+Ordini acquisiti nel mese / Obiettivo x 100
+
+Tasso di conversione =
+Opportunita vinte / Opportunita concluse x 100</div>
+
+<h3>Progetti</h3>
+
+<div class="formula">Budget residuo = Budget - Costi sostenuti</div>
+
+<h3>Break Even Point</h3>
+
+<div class="formula">Ricavi = Prezzo unitario x Quantita
+
+Costi totali =
+Costi fissi + Costo variabile unitario x Quantita
+
+Margine unitario =
+Prezzo unitario - Costo variabile unitario
+
+BEP teorico =
+Costi fissi / Margine unitario
+
+Risultato economico = Ricavi - Costi totali</div>
+
+<p>Il BEP positivo con costi fissi positivi
+richiede un margine di contribuzione unitario
+positivo. Per ottenere una quantit&agrave; intera
+minima si arrotonda per eccesso.</p>
+
+</section>
+
+<section id="problemi">
+
+<h2>33. Risoluzione dei problemi</h2>
+
+<details open>
+<summary>Non posso registrare una operazione</summary>
+<p>Controllare l'utente selezionato e il permesso G.
+Un utente con autorizzazione L pu&ograve; soltanto
+consultare i dati.</p>
+</details>
+
+<details open>
+<summary>Un modulo non &egrave; accessibile</summary>
+<p>Cambiare utente scegliendo il responsabile indicato
+nella guida del modulo.</p>
+</details>
+
+<details open>
+<summary>Non posso spedire la quantit&agrave; desiderata</summary>
+<p>La spedizione non pu&ograve; superare la merce
+riservata all'ordine. Completare prima
+l'approvvigionamento.</p>
+</details>
+
+<details open>
+<summary>Non posso fatturare una spedizione</summary>
+<p>Verificare che la spedizione esista e non sia
+gi&agrave; stata fatturata.</p>
+</details>
+
+<details open>
+<summary>Non posso convertire una opportunit&agrave; SFA</summary>
+<p>Verificare che sia assegnata al venditore,
+che si trovi nello stato Offerta e che non sia
+gi&agrave; stata convertita in ordine.</p>
+</details>
+
+<details open>
+<summary>Il fatturato non cambia dopo un ordine</summary>
+<p>&Egrave; corretto. Il fatturato viene aggiornato
+dalle fatture attive, non dagli ordini clienti.</p>
+</details>
+
+<details open>
+<summary>La liquidit&agrave; non cambia dopo una fattura</summary>
+<p>Occorre registrare l'incasso o il pagamento.</p>
+</details>
+
+<details open>
+<summary>Il fabbisogno &egrave; zero ma manca ancora merce</summary>
+<p>Verificare gli ordini fornitori e di produzione
+in corso. Il fabbisogno netto considera le
+quantit&agrave; previste in arrivo.</p>
+</details>
+
+<details open>
+<summary>Non vedo le nuove funzionalit&agrave;</summary>
+<p>Verificare la versione pubblicata e aggiornare
+la pagina con Ctrl + F5 su Windows.
+Non cancellare il LocalStorage se si desidera
+conservare le esercitazioni precedenti.</p>
+</details>
+
+<details open>
+<summary>I risultati differiscono dagli esempi</summary>
+<p>Gli esempi presuppongono il database iniziale
+e una precisa sequenza di operazioni.
+Controllare se sono presenti altre transazioni.</p>
+</details>
+
+<details open>
+<summary>Come ricominciare una esercitazione</summary>
+<p>Aprire Database e utilizzare Ripristina database.
+Confermare soltanto dopo aver deciso di eliminare
+i dati simulati precedenti.</p>
+</details>
+
+</section>
+
+<section id="glossario">
+
+<h2>34. Glossario degli acronimi</h2>
+
+<table>
+<tr><th>Acronimo</th><th>Denominazione completa</th><th>Significato</th></tr>
+<tr><td>ERP</td><td>Enterprise Resource Planning</td><td>Gestione integrata delle risorse</td></tr>
+<tr><td>CRM</td><td>Customer Relationship Management</td><td>Relazioni con i clienti</td></tr>
+<tr><td>SCM</td><td>Supply Chain Management</td><td>Catena di approvvigionamento</td></tr>
+<tr><td>SFA</td><td>Sales Force Automation</td><td>Automazione forza vendita</td></tr>
+<tr><td>EAI</td><td>Enterprise Application Integration</td><td>Integrazione applicativa</td></tr>
+<tr><td>BI</td><td>Business Intelligence</td><td>Analisi dei dati aziendali</td></tr>
+<tr><td>DW</td><td>Data Warehouse</td><td>Archivio dati analitici</td></tr>
+<tr><td>OLAP</td><td>Online Analytical Processing</td><td>Analisi multidimensionale</td></tr>
+<tr><td>DSS</td><td>Decision Support System</td><td>Supporto alle decisioni</td></tr>
+<tr><td>KPI</td><td>Key Performance Indicator</td><td>Indicatore di prestazione</td></tr>
+<tr><td>BEP</td><td>Break Even Point</td><td>Punto di pareggio</td></tr>
+<tr><td>FIFO</td><td>First In First Out</td><td>Priorit&agrave; per ordine di arrivo</td></tr>
+<tr><td>IoT</td><td>Internet of Things</td><td>Internet delle cose</td></tr>
+<tr><td>MRP</td><td>Material Requirements Planning</td><td>Pianificazione fabbisogni materiali</td></tr>
+<tr><td>HR</td><td>Human Resources</td><td>Risorse umane</td></tr>
+<tr><td>SO</td><td>Sales Order</td><td>Ordine cliente</td></tr>
+<tr><td>PO</td><td>Purchase Order</td><td>Ordine fornitore</td></tr>
+<tr><td>PRD</td><td>Production Order</td><td>Ordine produzione</td></tr>
+<tr><td>SH</td><td>Shipment</td><td>Spedizione</td></tr>
+<tr><td>INV</td><td>Invoice</td><td>Fattura</td></tr>
+<tr><td>PAY</td><td>Payment</td><td>Pagamento o incasso</td></tr>
+<tr><td>SM</td><td>Stock Movement</td><td>Movimento magazzino</td></tr>
+<tr><td>HTML</td><td>HyperText Markup Language</td><td>Struttura delle pagine web</td></tr>
+<tr><td>CSS</td><td>Cascading Style Sheets</td><td>Presentazione grafica</td></tr>
+<tr><td>JSON</td><td>JavaScript Object Notation</td><td>Rappresentazione dei dati</td></tr>
+<tr><td>GPOI</td><td>Gestione del Progetto e Organizzazione d'Impresa</td><td>Disciplina scolastica</td></tr>
+</table>
+
+</section>
+
+<section id="limiti">
+
+<h2>35. Limiti e finalit&agrave; del prototipo</h2>
+
+<p>Grovox ERP Lab &egrave; progettato per
+comprendere i processi aziendali e la loro
+integrazione, non per gestire una azienda reale.</p>
+
+<ul>
+<li>Database locale al browser, non multiutente reale.</li>
+<li>Autorizzazioni simulate e selezione libera degli utenti.</li>
+<li>Contabilit&agrave; senza IVA e partita doppia completa.</li>
+<li>Produzione senza distinta base e MRP completo.</li>
+<li>Personale senza elaborazione stipendi.</li>
+<li>Progetti senza pianificazione temporale completa.</li>
+<li>Asset senza ammortamenti automatici.</li>
+<li>Data Warehouse basato su snapshot.</li>
+<li>OLAP semplificato per prodotto e cliente.</li>
+<li>EAI senza connessioni a sistemi esterni.</li>
+<li>Probabilit&agrave; SFA convenzionali.</li>
+<li>Salvataggio delle transazioni e degli eventi
+non completamente atomico.</li>
+</ul>
+
+<h3>Stato del collaudo</h3>
+
+<p>La versione applicativa 0.2.0-alpha.3 ha
+ottenuto 139 test automatici superati.
+
+Il collaudo manuale complessivo non &egrave;
+stato eseguito.</p>
+
+<h3>Obiettivo didattico finale</h3>
+
+<p>Lo studente deve essere in grado di eseguire
+un processo aziendale, prevederne gli effetti,
+interpretare i risultati e spiegare quali
+informazioni vengono condivise tra i reparti.</p>
+
+<a class="button" href="index.html">Torna al simulatore</a>
+
+</section>
+
+</main>
+
+</div>
+
+<footer>
+Grovox ERP Lab - Help online |
+Versione 0.2.0-alpha.4 |
+Simulatore didattico GPOI
+</footer>
+
+<script>
+
+"use strict";
+
+const permissionRows = [
+
+    ["Vendite",       "G","L","X","L","X","G","L","G"],
+    ["Acquisti",      "X","L","L","L","G","G","L","X"],
+    ["Magazzino",     "L","G","L","X","L","G","L","L"],
+    ["Produzione",    "X","L","G","X","L","G","L","X"],
+    ["Distribuzione", "L","G","X","L","X","G","L","L"],
+    ["Contabilita",   "X","X","X","G","X","L","L","X"],
+    ["Controllo",     "X","X","X","L","X","G","L","X"],
+    ["Personale",     "X","X","X","X","X","G","L","X"],
+    ["Progetti",      "X","X","L","X","X","G","L","X"],
+    ["Asset",         "X","X","L","X","X","G","L","X"],
+    ["CRM",           "G","X","X","X","X","G","L","G"],
+    ["SCM",           "X","L","L","X","G","G","L","X"],
+    ["SFA",           "G","X","X","X","X","G","L","G"],
+    ["EAI",           "X","X","L","X","X","G","L","X"],
+    ["DW",            "X","X","X","X","X","L","L","X"],
+    ["OLAP",          "X","X","X","X","X","L","L","X"],
+    ["DSS",           "X","X","X","X","X","G","G","X"]
+];
+
+const matrixHeaders = [
+    "Modulo",
+    "Mario",
+    "Laura",
+    "Luca",
+    "Anna",
+    "Paolo",
+    "Marco",
+    "Elena",
+    "Venditori"
+];
+
+document.getElementById("permissionMatrix").innerHTML =
+
+    "<thead><tr>" +
+
+    matrixHeaders.map(x =>
+        "<th scope='col'>" + x + "</th>"
+    ).join("") +
+
+    "</tr></thead><tbody>" +
+
+    permissionRows.map(row =>
+
+        "<tr>" +
+
+        row.map((cell,index) =>
+
+            index === 0
+
+                ? "<th scope='row'>" + cell + "</th>"
+
+                : "<td class='permission-" +
+                    cell + "'>" + cell + "</td>"
+
+        ).join("") +
+
+        "</tr>"
+
+    ).join("") +
+
+    "</tbody>";
+
+const search = document.getElementById("search");
+
+const sections = Array.from(
+    document.querySelectorAll("main section")
+);
+
+function normalize(value) {
+
+    return value.toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g,"");
+}
+
+function applySearch() {
+
+    const words = normalize(search.value)
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean);
+
+    let count = 0;
+
+    sections.forEach(section => {
+
+        const content = normalize(section.textContent);
+
+        const visible = words.every(
+            word => content.includes(word)
+        );
+
+        section.hidden = !visible;
+
+        if (visible) count++;
+
+    });
+
+    document.getElementById("searchStatus")
+        .textContent = count + " argomenti disponibili";
+
+    document.getElementById("emptyResults")
+        .hidden = count !== 0;
+}
+
+search.addEventListener("input",applySearch);
+
+document.querySelectorAll('a[href^="#"]')
+    .forEach(link => {
+
+        link.addEventListener("click",() => {
+
+            search.value = "";
+            applySearch();
+
+        });
+
+    });
+
+function revealHashSection() {
+
+    const id = location.hash.slice(1);
+
+    if (sections.some(section => section.id === id)) {
+
+        search.value = "";
+        applySearch();
+
+        document.getElementById(id)
+            .scrollIntoView();
+
+    }
+}
+
+window.addEventListener("hashchange",revealHashSection);
+
+applySearch();
+
+if (location.hash) revealHashSection();
+
+</script>
+
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 ## Simulatore didattico di un sistema ERP aziendale
 
-Versione: v0.2.0-alpha.2
+Versione: v0.2.0-alpha.3
 
 Grovox ERP Lab e un simulatore interattivo di un sistema
 Enterprise Resource Planning, progettato per la didattica
@@ -86,7 +86,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File ".\Collaudo-ERP.ps1"
 
 Ultimo risultato registrato:
 
-- Test automatici superati: 124
+- Test automatici superati: 139
 - Test automatici falliti: 0
 - Errori sintattici: 0
 - Anomalie suite: 0
@@ -113,4 +113,5 @@ Versione alpha sperimentale.
 ## Sviluppatore
 
 Grovox
+
 

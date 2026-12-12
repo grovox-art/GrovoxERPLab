@@ -1,7 +1,7 @@
 ﻿# GROVOX ERP LAB
 ## Manuale utente degli studenti
 
-Versione 0.2.0-alpha.2
+Versione 0.2.0-alpha.3
 
 ## 1. Introduzione
 
@@ -139,4 +139,68 @@ Browser e dispositivi differenti possono contenere
 scenari indipendenti.
 
 Non inserire dati personali reali.
+
+
+
+
+## 10. SFA - Sales Force Automation
+
+Il modulo SFA supporta le attivita della rete commerciale.
+
+### Organizzazione commerciale
+
+Mario Rossi coordina quattro venditori:
+
+- Giulia Ferrero: Nord-Ovest.
+- Alessandro Conti: Nord-Est.
+- Sara Ricci: Centro.
+- Davide Esposito: Sud e Isole.
+
+### Obiettivi mensili
+
+| Venditore | Obiettivo |
+|---|---:|
+| Giulia Ferrero | 30000 EUR |
+| Alessandro Conti | 25000 EUR |
+| Sara Ricci | 22000 EUR |
+| Davide Esposito | 23000 EUR |
+
+### Ciclo commerciale
+
+1. Selezionare un venditore.
+2. Aprire il modulo SFA.
+3. Creare una opportunita commerciale.
+4. Selezionare cliente, prodotto e quantita.
+5. Aggiornare lo stato della trattativa.
+6. Portare la trattativa allo stato Offerta.
+7. Convertire l'offerta in ordine cliente.
+8. Consultare il modulo Vendite.
+9. Verificare la disponibilita in Magazzino.
+10. Consultare le performance commerciali.
+
+### Probabilita di acquisizione
+
+| Stato | Probabilita |
+|---|---:|
+| Contatto | 20% |
+| Trattativa | 50% |
+| Offerta | 75% |
+| Acquisita | 100% |
+| Persa | 0% |
+
+Il valore ponderato si ottiene moltiplicando
+il valore della opportunita per la probabilita.
+
+### Performance commerciale
+
+Percentuale raggiungimento obiettivo:
+
+Valore ordini acquisiti / Obiettivo mensile x 100.
+
+Gli ordini acquisiti non rappresentano necessariamente
+fatturato o incassi gia realizzati.
+
+Il responsabile commerciale puo consultare tutte
+le opportunita, mentre ogni venditore visualizza
+nel modulo SFA le proprie opportunita.
 

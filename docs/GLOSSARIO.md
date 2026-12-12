@@ -30,3 +30,4 @@
 | PAY | Payment | Pagamento o incasso |
 | SM | Stock Movement | Movimento di magazzino |
 
+

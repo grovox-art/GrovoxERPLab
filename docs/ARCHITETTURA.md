@@ -1,7 +1,7 @@
 ﻿# GROVOX ERP LAB
 ## Architettura software
 
-Versione: v0.2.0-alpha.2
+Versione: v0.2.0-alpha.3
 
 ## 1. Architettura generale
 
@@ -76,7 +76,7 @@ indicatori direzionali e supporto alle decisioni.
 - Copertura ordini: 8 test.
 - Integrazione ERP: 40 test.
 
-Totale: 124 test automatici superati.
+Totale: 139 test automatici superati.
 
 ## 7. Distribuzione
 
@@ -91,4 +91,5 @@ La contabilita e la produzione sono semplificate.
 Gli eventi non sono salvati atomicamente con le
 transazioni applicative.
 Il collaudo manuale finale non e stato eseguito.
+
 

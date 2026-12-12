@@ -671,3 +671,122 @@ footer {
     }
 }
 
+
+/* SFA_STYLE_V2 */
+
+.sfa-pipeline-row {
+    margin: 18px 0;
+}
+
+.sfa-stage-0 {
+    background: #7895ab;
+}
+
+.sfa-stage-1 {
+    background: #286ba5;
+}
+
+.sfa-stage-2 {
+    background: #d69a36;
+}
+
+.sfa-stage-3 {
+    background: #268475;
+}
+
+.sfa-stage-4 {
+    background: #a85d5d;
+}
+
+
+/* ERP_ONLINE_HELP_STYLE_V1 */
+
+.erp-global-help {
+
+    position: fixed;
+
+    right: 20px;
+
+    bottom: 20px;
+
+    z-index: 1000;
+
+    padding: 12px 20px;
+
+    border-radius: 25px;
+
+    background: #174e6b;
+
+    color: white;
+
+    text-decoration: none;
+
+    font-weight: 600;
+
+    font-size: 15px;
+
+    box-shadow: 0 3px 12px rgba(0,0,0,.2);
+}
+
+.erp-global-help:hover {
+
+    background: #286ba5;
+
+    color: white;
+}
+
+.erp-context-help {
+
+    display: inline-block;
+
+    padding: 8px 14px;
+
+    margin: 8px 0 15px;
+
+    background: #edf5fb;
+
+    border: 1px solid #b8d0e2;
+
+    border-radius: 5px;
+
+    color: #174e6b;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    text-decoration: none;
+}
+
+.erp-context-help:hover {
+
+    background: #dceaf5;
+}
+
+.erp-global-help:focus-visible,
+.erp-context-help:focus-visible {
+
+    outline: 3px solid #d69a36;
+
+    outline-offset: 3px;
+}
+
+body {
+
+    padding-bottom: 65px;
+}
+
+@media(max-width:600px) {
+
+    .erp-global-help {
+
+        right: 12px;
+
+        bottom: 12px;
+
+        font-size: 13px;
+
+        padding: 10px 15px;
+    }
+}
+

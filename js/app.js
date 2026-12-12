@@ -1071,3 +1071,230 @@ renderPage = function() {
 
 renderPage();
 
+
+// SFA_NAVIGATION_V2
+
+const sfRenderPage = renderPage;
+
+renderPage = function() {
+
+    sfRenderPage();
+
+    if (
+        currentPage === "sales" &&
+        Permissions.canRead("sfa") &&
+        Permissions.canRead("sales")
+    ) {
+
+        document.getElementById("content")
+            .insertAdjacentHTML("beforeend",`
+
+                <div class="panel">
+
+                    <h3>
+                        SFA - Sales Force Automation
+                    </h3>
+
+                    <p>
+                        Gestione della rete vendita,
+                        opportunita commerciali,
+                        obiettivi e performance.
+                    </p>
+
+                    <button class="primary-button"
+                            onclick="navigate('sfa')">
+
+                        Apri gestione forza vendita
+
+                    </button>
+
+                </div>
+
+            `);
+    }
+};
+
+const sfRenderMenu = renderMenu;
+
+renderMenu = function(...args) {
+
+    sfRenderMenu(...args);
+
+    const nodes = Array.from(
+        document.querySelectorAll(
+            "button, a, [onclick]"
+        )
+    );
+
+    const existing = nodes.some(e =>
+        /^\s*SFA\b/i.test(e.textContent.trim()) &&
+        !e.closest("#content")
+    );
+
+    if (existing) return;
+
+    const crm = nodes.find(e =>
+        /^\s*CRM\b/i.test(e.textContent.trim()) &&
+        !e.closest("#content")
+    );
+
+    if (crm) {
+
+        const link = crm.cloneNode(true);
+
+        link.removeAttribute("id");
+
+        if (link.tagName === "A") {
+            link.setAttribute("href","#");
+        }
+
+        link.removeAttribute("onclick");
+
+        link.textContent = "SFA - Forza vendita";
+
+        link.onclick = function(event) {
+
+            event.preventDefault();
+
+            navigate("sfa");
+        };
+
+        crm.insertAdjacentElement(
+            "afterend",link
+        );
+    }
+};
+
+SalesForce.seed();
+
+refreshUserSelector();
+renderMenu();
+renderPage();
+
+
+// ERP_ONLINE_HELP_V1
+
+const ERPHelpSections = {
+
+    dashboard: "cruscotti",
+    anthony: "anthony",
+    flows: "flussi",
+    sales: "vendite",
+    warehouse: "magazzino",
+    purchases: "acquisti",
+    production: "produzione",
+    distribution: "distribuzione",
+    accounting: "contabilita",
+    controlling: "controllo",
+    hr: "personale",
+    projects: "progetti",
+    assets: "asset",
+    crm: "crm",
+    scm: "scm",
+    sfa: "sfa",
+    eai: "eai",
+    dw: "dw",
+    olap: "olap",
+    dss: "dss",
+    scenarios: "ciclo-attivo",
+    database: "database",
+    events: "flussi"
+};
+
+function installGlobalHelp() {
+
+    if (document.getElementById("erp-global-help")) {
+        return;
+    }
+
+    const help = document.createElement("a");
+
+    help.id = "erp-global-help";
+
+    help.className = "erp-global-help";
+
+    help.href = "help.html";
+
+    help.target = "_blank";
+
+    help.rel = "noopener";
+
+    help.textContent = "Help online";
+
+    help.setAttribute(
+        "aria-label",
+        "Apri il manuale completo del simulatore"
+    );
+
+    document.body.appendChild(help);
+}
+
+function installContextHelp() {
+
+    const content =
+        document.getElementById("content");
+
+    if (!content) return;
+
+    const old =
+        content.querySelector(".erp-context-help");
+
+    if (old) old.remove();
+
+    const section =
+        ERPHelpSections[currentPage] || "inizio";
+
+    const link = document.createElement("a");
+
+    link.className = "erp-context-help";
+
+    link.href = "help.html#" + section;
+
+    link.target = "_blank";
+
+    link.rel = "noopener";
+
+    link.textContent = "Guida a questo modulo";
+
+    if (!Permissions.canRead(currentPage)) {
+
+        link.href = "help.html#utenti";
+
+        link.textContent =
+            "Guida alle autorizzazioni";
+    }
+
+    const heading =
+        content.querySelector("h2");
+
+    if (heading) {
+
+        heading.insertAdjacentElement(
+            "afterend",
+            link
+        );
+
+    } else {
+
+        content.prepend(link);
+    }
+}
+
+const renderPageBeforeOnlineHelp = renderPage;
+
+renderPage = function(...args) {
+
+    const result =
+        renderPageBeforeOnlineHelp(...args);
+
+    installGlobalHelp();
+
+    installContextHelp();
+
+    return result;
+};
+
+installGlobalHelp();
+
+renderPage();
+

@@ -383,7 +383,7 @@ summary {
 
 <p>Manuale operativo e guida alla progettazione del simulatore ERP</p>
 
-<p>Versione 0.2.0-alpha.6 | GPOI | Classe quinta Perito Informatico</p>
+<p>Versione 0.2.0-alpha.7 | GPOI | Classe quinta Perito Informatico</p>
 
 <div class="toolbar">
 
@@ -1727,6 +1727,66 @@ un ordine, una fattura o un incasso effettivo.
 <section id="ciclo-attivo">
 
 
+
+<div id="smart-validation-info" class="note">
+
+<h3>Verifica automatica degli scenari</h3>
+
+<p>
+Il laboratorio confronta i risultati attesi
+con i dati effettivamente registrati nell'ERP.
+</p>
+
+<p>
+La tabella di verifica presenta gli indicatori,
+i valori attesi, quelli effettivi e l'esito
+del confronto.
+</p>
+
+<p>
+Un risultato non conforme impedisce di
+convalidare il passaggio corrente.
+</p>
+
+<p>
+Utilizzare i collegamenti ai moduli per
+consultare le informazioni da verificare.
+</p>
+
+<p>
+Gli eventi effettivi vengono estratti dal
+registro utilizzando i riferimenti associati
+alle condizioni controllate.
+</p>
+
+<p>
+La conformita dei dati non dimostra da sola
+che tutte le operazioni siano state eseguite
+nella sequenza richiesta.
+</p>
+
+<p>
+I passaggi di sola consultazione e le
+simulazioni DSS richiedono ancora una
+verifica osservativa dello studente.
+</p>
+
+<p>
+Se un ordine viene registrato con valori
+errati, non registrare ulteriori ordini
+per compensare automaticamente l'errore.
+</p>
+
+<p>
+Prima di ripetere uno scenario indipendente,
+verificare le condizioni iniziali.
+Se necessario ripristinare il database,
+sapendo che tale operazione elimina le
+transazioni simulate precedenti.
+</p>
+
+</div>
+
 <div id="persistent-lab-info" class="note">
 
 <h3>Modalita laboratorio assistito persistente</h3>
@@ -2349,7 +2409,7 @@ informazioni vengono condivise tra i reparti.</p>
 
 <footer>
 Grovox ERP Lab - Help online |
-Versione 0.2.0-alpha.6 |
+Versione 0.2.0-alpha.7 |
 Simulatore didattico GPOI
 </footer>
 
@@ -2503,5 +2563,6 @@ if (location.hash) revealHashSection();
 
 </body>
 </html>
+
 
 

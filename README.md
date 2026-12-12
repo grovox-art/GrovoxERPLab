@@ -119,7 +119,7 @@ Grovox
 
 ## Scenari didattici guidati
 
-La versione 0.2.0-alpha.6 introduce 12 scenari
+La versione 0.2.0-alpha.7 introduce 12 scenari
 operativi interattivi:
 
 1. Ciclo attivo completo.
@@ -149,7 +149,7 @@ manualmente nei moduli aziendali.
 
 ## Laboratorio assistito persistente
 
-La versione 0.2.0-alpha.6 introduce una modalita
+La versione 0.2.0-alpha.7 introduce una modalita
 di esecuzione degli scenari con due pannelli.
 
 La guida rimane visibile durante l'utilizzo
@@ -161,4 +161,30 @@ Componente:
 js/simulation/guided-lab.js
 
 L'avanzamento viene conservato nel browser.
+
+
+
+## Smart Guided Laboratory
+
+Versione 0.2.0-alpha.7.
+
+Funzionalita:
+
+- Pannello dettagliato dei fabbisogni per prodotto.
+- Traduzione delle intestazioni delle tabelle.
+- Confronto tra risultati attesi ed effettivi.
+- Segnalazione delle condizioni non conformi.
+- Blocco della convalida in presenza di errori.
+- Navigazione assistita verso i moduli.
+- Consultazione degli eventi correlati.
+- Verifiche automatiche per i dodici scenari.
+
+Componenti:
+
+- js/core/erp-readable-ui.js
+- js/simulation/guided-validation.js
+
+Le verifiche riguardano lo stato del database.
+Le attivita di osservazione richiedono
+ancora la conferma dello studente.
 

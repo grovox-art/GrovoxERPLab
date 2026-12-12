@@ -115,3 +115,33 @@ Versione alpha sperimentale.
 Grovox
 
 
+
+
+## Scenari didattici guidati
+
+La versione 0.2.0-alpha.5 introduce 12 scenari
+operativi interattivi:
+
+1. Ciclo attivo completo.
+2. Ciclo passivo completo.
+3. Produzione e copertura dei fabbisogni.
+4. Magazzino e FIFO.
+5. Spedizioni e fatturazioni parziali.
+6. CRM e SFA.
+7. SCM e criticita di approvvigionamento.
+8. EAI e integrazione applicativa.
+9. Personale, progetti e asset.
+10. Piramide di Anthony e autorizzazioni.
+11. Data Warehouse e OLAP.
+12. DSS e Break Even Point.
+
+Ogni scenario comprende istruzioni passo passo,
+utenti, moduli, risultati attesi, flussi informativi,
+domande di verifica e soluzioni.
+
+Il laboratorio mantiene separatamente le spunte
+di avanzamento degli studenti.
+
+Le operazioni ERP devono essere effettuate
+manualmente nei moduli aziendali.
+

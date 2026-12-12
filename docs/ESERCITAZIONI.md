@@ -282,3 +282,4 @@ Alessandro: 12500 / 25000 x 100 = 50%.
 Alessandro ha raggiunto una percentuale
 maggiore del proprio obiettivo commerciale.
 
+

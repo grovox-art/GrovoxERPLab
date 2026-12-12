@@ -135,3 +135,4 @@ La versione alpha ha superato 139 test automatici.
 Il collaudo manuale finale non e stato eseguito.
 
 
+

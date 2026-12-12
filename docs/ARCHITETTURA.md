@@ -1,7 +1,7 @@
 ﻿# GROVOX ERP LAB
 ## Architettura software
 
-Versione: v0.2.0-alpha.1
+Versione: v0.2.0-alpha.2
 
 ## 1. Architettura generale
 
@@ -91,3 +91,4 @@ La contabilita e la produzione sono semplificate.
 Gli eventi non sono salvati atomicamente con le
 transazioni applicative.
 Il collaudo manuale finale non e stato eseguito.
+

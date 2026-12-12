@@ -1,7 +1,7 @@
 ﻿# GROVOX ERP LAB
 ## Manuale utente degli studenti
 
-Versione 0.2.0-alpha.1
+Versione 0.2.0-alpha.2
 
 ## 1. Introduzione
 
@@ -139,3 +139,4 @@ Browser e dispositivi differenti possono contenere
 scenari indipendenti.
 
 Non inserire dati personali reali.
+

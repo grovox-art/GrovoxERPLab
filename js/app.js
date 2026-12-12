@@ -862,3 +862,212 @@ renderPage = function() {
 
 renderPage();
 
+
+// ERP_ACRONYMS_V1
+
+const ERPAcronyms = {
+
+    ERP: {
+        full: "Enterprise Resource Planning",
+        italian: "Pianificazione delle risorse aziendali"
+    },
+
+    CRM: {
+        full: "Customer Relationship Management",
+        italian: "Gestione delle relazioni con i clienti"
+    },
+
+    SCM: {
+        full: "Supply Chain Management",
+        italian: "Gestione della catena di approvvigionamento"
+    },
+
+    SFA: {
+        full: "Sales Force Automation",
+        italian: "Automazione della forza vendita"
+    },
+
+    EAI: {
+        full: "Enterprise Application Integration",
+        italian: "Integrazione delle applicazioni aziendali"
+    },
+
+    DW: {
+        full: "Data Warehouse",
+        italian: "Magazzino dei dati"
+    },
+
+    OLAP: {
+        full: "Online Analytical Processing",
+        italian: "Elaborazione analitica online"
+    },
+
+    DSS: {
+        full: "Decision Support System",
+        italian: "Sistema di supporto alle decisioni"
+    },
+
+    BEP: {
+        full: "Break Even Point",
+        italian: "Punto di pareggio"
+    },
+
+    KPI: {
+        full: "Key Performance Indicator",
+        italian: "Indicatore chiave di prestazione"
+    },
+
+    FIFO: {
+        full: "First In First Out",
+        italian: "Primo entrato, primo uscito"
+    },
+
+    BI: {
+        full: "Business Intelligence",
+        italian: "Analisi dei dati a supporto delle decisioni"
+    },
+
+    IoT: {
+        full: "Internet of Things",
+        italian: "Internet delle cose"
+    },
+
+    GPOI: {
+        full: "Gestione del Progetto e Organizzazione d'Impresa",
+        italian: "Disciplina di indirizzo informatico"
+    }
+};
+
+const ERPPageAcronyms = {
+
+    dashboard: ["ERP", "KPI"],
+
+    anthony: ["ERP", "KPI", "DSS"],
+
+    flows: ["ERP", "EAI"],
+
+    sales: ["ERP", "CRM", "SFA"],
+
+    purchases: ["ERP", "SCM"],
+
+    warehouse: ["ERP", "FIFO"],
+
+    production: ["ERP", "SCM"],
+
+    distribution: ["ERP", "SCM"],
+
+    accounting: ["ERP"],
+
+    controlling: ["ERP", "KPI", "BEP"],
+
+    hr: ["ERP"],
+
+    projects: ["ERP", "KPI"],
+
+    assets: ["ERP"],
+
+    crm: ["CRM"],
+
+    scm: ["SCM"],
+
+    sfa: ["SFA"],
+
+    eai: ["EAI"],
+
+    dw: ["DW", "BI"],
+
+    olap: ["OLAP", "BI", "DW"],
+
+    dss: ["DSS", "BEP", "BI"],
+
+    scenarios: ["ERP", "GPOI", "IoT"],
+
+    database: ["ERP"],
+
+    events: ["ERP", "EAI"]
+};
+
+function renderAcronymDefinitions() {
+
+    const acronyms =
+        ERPPageAcronyms[currentPage] || [];
+
+    if (acronyms.length === 0) {
+        return;
+    }
+
+    const content =
+        document.getElementById("content");
+
+    if (!content) {
+        return;
+    }
+
+    const heading =
+        content.querySelector("h2");
+
+    if (!heading) {
+        return;
+    }
+
+    const previous =
+        content.querySelector(".erp-acronym-panel");
+
+    if (previous) {
+        previous.remove();
+    }
+
+    const panel = document.createElement("section");
+
+    panel.className = "erp-acronym-panel";
+
+    panel.innerHTML = acronyms.map(key => {
+
+        const item = ERPAcronyms[key];
+
+        return `
+
+            <div class="erp-acronym-item">
+
+                <span class="erp-acronym-code">
+                    ${escapeHTML(key)}
+                </span>
+
+                <div class="erp-acronym-description">
+
+                    <strong>
+                        ${escapeHTML(item.full)}
+                    </strong>
+
+                    <span>
+                        ${escapeHTML(item.italian)}
+                    </span>
+
+                </div>
+
+            </div>
+
+        `;
+
+    }).join("");
+
+    heading.insertAdjacentElement(
+        "afterend",
+        panel
+    );
+}
+
+const renderPageBeforeAcronyms = renderPage;
+
+renderPage = function() {
+
+    renderPageBeforeAcronyms();
+
+    if (Permissions.canRead(currentPage)) {
+
+        renderAcronymDefinitions();
+    }
+};
+
+renderPage();
+

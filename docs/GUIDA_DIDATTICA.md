@@ -133,3 +133,4 @@ Non sostituisce un ERP aziendale professionale.
 
 La versione alpha ha superato 124 test automatici.
 Il collaudo manuale finale non e stato eseguito.
+

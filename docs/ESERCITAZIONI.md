@@ -191,3 +191,4 @@ Ricavi = 150 x 120 = 18000 euro.
 Costi variabili = 150 x 65 = 9750 euro.
 Costi totali = 14750 euro.
 Utile previsto = 3250 euro.
+

@@ -2,7 +2,7 @@
 
 ## Simulatore didattico di un sistema ERP aziendale
 
-Versione: v0.2.0-alpha.1
+Versione: v0.2.0-alpha.2
 
 Grovox ERP Lab e un simulatore interattivo di un sistema
 Enterprise Resource Planning, progettato per la didattica
@@ -113,3 +113,4 @@ Versione alpha sperimentale.
 ## Sviluppatore
 
 Grovox
+
